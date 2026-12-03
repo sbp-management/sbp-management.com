@@ -31,6 +31,8 @@ export const ru: Dictionary = {
     closeMenu: "Закрыть меню",
     language: "Язык",
     comingSoon: "скоро",
+    pauseMotion: "Остановить анимацию",
+    playMotion: "Возобновить анимацию",
   },
 
   consent: {
@@ -334,6 +336,7 @@ export const ru: Dictionary = {
     legal: [
       { label: "Выходные данные", link: "imprint" },
       { label: "Политика конфиденциальности", link: "privacy" },
+      { label: "Доступность", link: "accessibility" },
     ],
     gapaAlt: "GAPA – объединение по обеспечению качества при привлечении и трудоустройстве сестринского персонала из-за рубежа",
     copyright: "SBP Management",

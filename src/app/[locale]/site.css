@@ -361,7 +361,8 @@
   width: max-content;
   animation: ticker 45s linear infinite;
 }
-.ticker:hover .ticker-track {
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
   animation-play-state: paused;
 }
 @keyframes ticker {
@@ -624,4 +625,27 @@
     animation: none !important;
     opacity: 1;
   }
+}
+
+/*
+ * "Animationen anhalten" (MotionToggle, saved per visitor): every endless animation stops where it
+ * is, for visitors who did not set "reduce motion" on their device but are distracted by it.
+ * The photo slideshows stop in photo-slideshow.tsx.
+ */
+:root.motion-off
+  :is(
+    .tile,
+    .theme-cycle,
+    .route-line,
+    .node-pulse,
+    .ticker-track,
+    .cycle-step,
+    .cycle-step > span,
+    .team-orbit,
+    .drift
+  ) {
+  animation-play-state: paused !important;
+}
+:root.motion-off .map-traveler {
+  display: none;
 }

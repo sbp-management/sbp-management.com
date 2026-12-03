@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const locale = await getLocale();
-  const { home, photos } = await getDictionary();
+  const { home, photos, a11y } = await getDictionary();
   const {
     hero,
     ticker,
@@ -151,7 +151,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <Ticker items={ticker} />
+      <Ticker items={ticker} pause={a11y.pauseMotion} play={a11y.playMotion} />
 
       {/* 2 · What SBP does + claim */}
       <section className="bg-paper py-20 lg:py-28">

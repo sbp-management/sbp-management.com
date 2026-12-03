@@ -248,5 +248,75 @@ export const enLegal = {
         },
       ],
     },
+    accessibility: {
+      meta: {
+        title: "Accessibility statement",
+        description: "How accessible the SBP Management website is, which limitations remain and how to report a barrier."
+      },
+      eyebrow: "Accessibility",
+      title: "Accessibility statement",
+      updated: "Last updated: 3 December 2026",
+      note: "We want everyone to be able to use our website, including people with visual, hearing or motor impairments.",
+      sections: [
+        {
+          heading: "Our aim",
+          blocks: [
+            {
+              p: "We follow the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We check new pages and features for barriers before they are published."
+            }
+          ]
+        },
+        {
+          heading: "What the website offers",
+          blocks: [
+            {
+              ul: [
+                "Full keyboard use, with a clearly visible marker on the selected element",
+                "A “Skip to content” link at the top of each page to jump past the navigation",
+                "A clear heading structure and labelled areas for screen readers",
+                "Text descriptions for images; purely decorative images are skipped by screen readers",
+                "Forms with labelled fields; errors are shown and read aloud",
+                "Each language version (German, English, Russian, Serbian) is marked so screen readers pronounce it correctly",
+                "Zoom up to 400% without sideways scrolling",
+                "Moving content can be stopped with “Pause animations” (in the footer, and with the keyboard right at the top of the page). If “Reduce motion” is set on your device, it is off automatically."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Compliance status",
+          blocks: [
+            {
+              p: "In our assessment the website is largely accessible. This is based on a review in December 2026 with automated tests and tests with keyboard and zoom."
+            },
+            {
+              h: "Known limitations"
+            },
+            {
+              ul: [
+                "A test with screen-reader users is still to be done.",
+                "The short “Schnellbewerbung” (quick application) form is available in German only.",
+                "We have no influence on linked services of other providers (e.g. LinkedIn, Instagram, Facebook, WhatsApp)."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Found a barrier? Let us know",
+          blocks: [
+            {
+              p: "If something stops you from using the website or you need content in another format, please contact us. We reply as soon as possible and can also help you directly, for example with an application by email or phone."
+            },
+            {
+              ul: [
+                "Email: info@sbp-management.com",
+                "Phone: +49 (0)30 437 46 351",
+                "Post: SBP Management e.K., Grußdorfstraße 3a, 13507 Berlin, Germany"
+              ]
+            }
+          ]
+        }
+      ]
+    },
   },
 } as const;

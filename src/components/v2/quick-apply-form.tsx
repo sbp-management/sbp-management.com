@@ -95,7 +95,7 @@ function utmSnapshot(): string {
 const noSubscription = () => () => {};
 
 const field =
-  "mt-2 block min-h-12 w-full border border-line bg-white px-4 py-3 text-[1rem] text-ink transition-colors placeholder:text-muted/70 hover:border-ink/40 focus:border-brand focus:outline-none aria-[invalid=true]:border-[#c62828]";
+  "mt-2 block min-h-12 w-full border border-line bg-white px-4 py-3 text-[1rem] text-ink transition-colors placeholder:text-muted/70 hover:border-ink/40 focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand aria-[invalid=true]:border-[#c62828]";
 const label = "text-[0.875rem] font-semibold text-ink";
 
 function FieldError({ show, field: f }: { show: boolean; field: QuickField }) {
@@ -221,14 +221,39 @@ export function QuickApplyForm({
     setShown((s) => s.filter((f) => f !== key));
   };
 
+  // Screen readers: after "Weiter" the focus moves to "Schritt x von 3", so the new step is read
+  // out; after a failed check it moves to the first field with an error.
+  const stepTitle = useRef<HTMLParagraphElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const focusNext = useRef<"step" | "error" | null>(null);
+  useEffect(() => {
+    const target = focusNext.current;
+    focusNext.current = null;
+    if (target === "step") stepTitle.current?.focus({ preventScroll: true });
+    if (target === "error") {
+      const field = [
+        ...(form.current?.querySelectorAll<HTMLElement>(
+          '[aria-invalid="true"], fieldset[aria-describedby]',
+        ) ?? []),
+      ].find((el) => !el.closest("[hidden]"));
+      const input = field?.matches("fieldset") ? field.querySelector("input") : field;
+      input?.focus({ preventScroll: true });
+      input?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [step, shown]);
+
   const goTo = (next: number) => {
     setStep(next);
-    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (focusNext.current !== "error") {
+      focusNext.current = "step";
+      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
   const next = () => {
     const bad = invalid(answers, STEPS[step].fields);
     setShown(bad);
-    if (!bad.length) goTo(step + 1);
+    if (bad.length) focusNext.current = "error";
+    else goTo(step + 1);
   };
 
   if (state.status === "success") {
@@ -259,7 +284,11 @@ export function QuickApplyForm({
     <div ref={top} className="scroll-mt-28 border border-line bg-white p-5 sm:p-8">
       {/* Progress */}
       <div>
-        <p className="text-[0.8125rem] font-bold tracking-[0.1em] text-muted uppercase">
+        <p
+          ref={stepTitle}
+          tabIndex={-1}
+          className="text-[0.8125rem] font-bold tracking-[0.1em] text-muted uppercase outline-none"
+        >
           Schritt {step + 1} von {STEPS.length} · {STEPS[step].title}
         </p>
         <div
@@ -278,6 +307,7 @@ export function QuickApplyForm({
       </div>
 
       <form
+        ref={form}
         action={formAction}
         noValidate
         onSubmit={(e) => {
@@ -285,6 +315,7 @@ export function QuickApplyForm({
           const bad = invalid(answers, STEPS.flatMap((s) => s.fields));
           if (bad.length) {
             e.preventDefault();
+            focusNext.current = "error";
             setShown(bad);
             const first = STEPS.findIndex((s) => s.fields.some((f) => bad.includes(f)));
             if (first !== step) goTo(first);

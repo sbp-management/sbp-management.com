@@ -32,6 +32,8 @@ export const en: Dictionary = {
     closeMenu: "Close menu",
     language: "Language",
     comingSoon: "coming soon",
+    pauseMotion: "Pause animations",
+    playMotion: "Resume animations",
   },
 
   consent: {
@@ -338,6 +340,7 @@ export const en: Dictionary = {
     legal: [
       { label: "Imprint", link: "imprint" },
       { label: "Privacy Policy", link: "privacy" },
+      { label: "Accessibility", link: "accessibility" },
     ],
     gapaAlt: "GAPA – quality association for the recruitment and placement of nursing staff from abroad",
     copyright: "SBP Management",

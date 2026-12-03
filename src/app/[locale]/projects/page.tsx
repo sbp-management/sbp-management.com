@@ -39,6 +39,7 @@ export default async function ProjectsPage() {
                 locale={locale}
                 cta={home.projects.cta}
                 statusLabel={home.projects.statusLabel}
+                level="h2"
               />
             </Reveal>
           ))}

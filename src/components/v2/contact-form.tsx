@@ -50,7 +50,7 @@ const SERVER_UTM = JSON.stringify(EMPTY_UTM);
 const noSubscription = () => () => {};
 
 const field =
-  "mt-2 block min-h-12 w-full border border-line bg-white px-4 py-3 text-[1rem] text-ink transition-colors placeholder:text-muted/70 hover:border-ink/40 focus:border-brand focus:outline-none aria-[invalid=true]:border-[#c62828]";
+  "mt-2 block min-h-12 w-full border border-line bg-white px-4 py-3 text-[1rem] text-ink transition-colors placeholder:text-muted/70 hover:border-ink/40 focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand aria-[invalid=true]:border-[#c62828]";
 const label = "text-[0.8125rem] font-semibold text-ink";
 
 /**

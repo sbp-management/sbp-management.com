@@ -4,6 +4,7 @@ import { company } from "@/content/site";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { CookieSettingsButton } from "./analytics";
+import { MotionToggle } from "./motion";
 import { Mosaic } from "./mosaic";
 import { Container } from "./ui";
 
@@ -124,6 +125,13 @@ export function SiteFooter({
               ))}
               <li>
                 <CookieSettingsButton label={dict.consent.settings} />
+              </li>
+              <li>
+                <MotionToggle
+                  pause={dict.a11y.pauseMotion}
+                  play={dict.a11y.playMotion}
+                  variant="footer"
+                />
               </li>
             </ul>
           </div>

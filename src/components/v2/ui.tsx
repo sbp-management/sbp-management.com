@@ -29,7 +29,7 @@ export function Eyebrow({
   tone?: "brand" | "teal" | "light";
   className?: string;
 }) {
-  const color = { brand: "text-brand", teal: "text-teal", light: "text-lilac" }[
+  const color = { brand: "text-brand", teal: "text-teal-deep", light: "text-lilac" }[
     tone
   ];
   return (

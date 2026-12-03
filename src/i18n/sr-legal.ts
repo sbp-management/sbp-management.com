@@ -247,5 +247,75 @@ export const srLegal = {
         },
       ],
     },
+    accessibility: {
+      meta: {
+        title: "Izjava o pristupačnosti",
+        description: "Koliko je sajt SBP Management pristupačan, koja ograničenja još postoje i kako da nam prijavite prepreku."
+      },
+      eyebrow: "Pristupačnost",
+      title: "Izjava o pristupačnosti",
+      updated: "Ažurirano: 3. decembar 2026.",
+      note: "Želimo da naš sajt mogu da koriste svi, uključujući osobe sa oštećenjem vida, sluha ili motorike.",
+      sections: [
+        {
+          heading: "Naš cilj",
+          blocks: [
+            {
+              p: "Pridržavamo se smernica WCAG 2.2 (Web Content Accessibility Guidelines), nivo AA. Nove stranice i funkcije proveravamo na prepreke pre objavljivanja."
+            }
+          ]
+        },
+        {
+          heading: "Šta sajt nudi",
+          blocks: [
+            {
+              ul: [
+                "Potpuno korišćenje tastaturom, sa jasno vidljivom oznakom izabranog elementa",
+                "Link „Pređi na sadržaj“ na početku stranice za preskakanje navigacije",
+                "Jasna struktura naslova i označene oblasti za čitače ekrana",
+                "Tekstualni opisi slika; čisto dekorativne slike čitači ekrana preskaču",
+                "Obrasci sa označenim poljima; greške se prikazuju i čitaju naglas",
+                "Svaka jezička verzija (nemački, engleski, ruski, srpski) je označena kako bi je čitači ekrana pravilno izgovorili",
+                "Uvećanje do 400 % bez horizontalnog pomeranja",
+                "Pokretni sadržaj možete zaustaviti dugmetom „Zaustavi animacije“ (u podnožju stranice i tastaturom odmah na početku stranice). Ako je na vašem uređaju uključeno „Smanji pokrete“, animacije su automatski isključene."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Trenutno stanje",
+          blocks: [
+            {
+              p: "Prema našoj proceni, sajt je u velikoj meri pristupačan. Procena se zasniva na proveri iz decembra 2026. pomoću automatskih testova i testova tastaturom i uvećanjem."
+            },
+            {
+              h: "Poznata ograničenja"
+            },
+            {
+              ul: [
+                "Testiranje sa korisnicima čitača ekrana tek predstoji.",
+                "Kratki obrazac „Schnellbewerbung“ (brza prijava) postoji samo na nemačkom.",
+                "Ne možemo da utičemo na usluge drugih kompanija na koje vode linkovi (npr. LinkedIn, Instagram, Facebook, WhatsApp)."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Naišli ste na prepreku? Pišite nam",
+          blocks: [
+            {
+              p: "Ako vas nešto sprečava da koristite sajt ili vam je sadržaj potreban u drugom obliku, javite nam se. Odgovaramo što je pre moguće i možemo vam pomoći i direktno, na primer kod prijave putem e-pošte ili telefona."
+            },
+            {
+              ul: [
+                "E-pošta: info@sbp-management.com",
+                "Telefon: +49 (0)30 437 46 351",
+                "Pošta: SBP Management e.K., Grußdorfstraße 3a, 13507 Berlin, Nemačka"
+              ]
+            }
+          ]
+        }
+      ]
+    },
   },
 } as const;

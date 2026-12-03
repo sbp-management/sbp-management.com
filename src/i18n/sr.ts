@@ -32,6 +32,8 @@ export const sr: Dictionary = {
     closeMenu: "Zatvori meni",
     language: "Jezik",
     comingSoon: "uskoro",
+    pauseMotion: "Zaustavi animacije",
+    playMotion: "Nastavi animacije",
   },
 
   consent: {
@@ -338,6 +340,7 @@ export const sr: Dictionary = {
     legal: [
       { label: "Impresum", link: "imprint" },
       { label: "Politika privatnosti", link: "privacy" },
+      { label: "Pristupačnost", link: "accessibility" },
     ],
     gapaAlt: "GAPA – udruženje za kvalitet u regrutovanju i posredovanju medicinskih sestara i tehničara iz inostranstva",
     copyright: "SBP Management",
