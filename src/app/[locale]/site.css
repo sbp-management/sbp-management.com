@@ -483,6 +483,21 @@
     opacity: 0;
   }
 }
+/* Slow cross-fade (job listing heroes): the next photo fades in while the current one fades out. */
+.hero-slide.is-fade.is-in {
+  animation: hero-fade-in 4s ease-in-out both;
+}
+.hero-slide.is-fade.is-out {
+  animation-duration: 4s;
+}
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: var(--slide-o, 1);
+  }
+}
 
 /* Team portraits (components/v2/team.tsx): a short blue line runs once around the circle in about
  * 5 s, fades out, and starts again after a 3 s pause (8 s cycle); each portrait starts at its own
@@ -720,4 +735,12 @@
 }
 :root.contrast-high .hc-scrim-panel {
   background: var(--color-paper);
+}
+:root.contrast-high .hc-scrim-job {
+  background: rgb(11 16 51 / 0.9);
+}
+@media (min-width: 64rem) {
+  :root.contrast-high .hc-scrim-job {
+    background: linear-gradient(to right, #0b1033 0 45%, rgb(11 16 51 / 0.85) 60%, transparent 85%);
+  }
 }

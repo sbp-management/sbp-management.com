@@ -626,6 +626,7 @@ export const ruPages = {
     eyebrow: "Вакансия",
     published: "Опубликовано",
     contact: "Ваше контактное лицо",
+    aiImage: "Иллюстрация, созданная ИИ",
     back: "Все вакансии в Германии",
     note: "",
     applyTitle: "Откликнуться на вакансию",

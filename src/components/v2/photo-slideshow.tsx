@@ -7,14 +7,15 @@ import { useMotionOff } from "./a11y-toggles";
 /** `focus`: CSS object-position for the crop, e.g. "center 30%" (defaults to the image classes). */
 export type Slide = { src: string; alt: string; focus?: string };
 
-const HOLD_MS = 12000; // time each photo stays before the next one slides in
+const HOLD_MS = 12000; // default time each photo stays before the next one comes in
 
 /**
  * Photos sliding through one after another (keyframes in site.css, `.hero-slide`): the
  * incoming photo slides in and settles at 96% of the transition while the outgoing one fades out.
  * Fills its positioned parent. Only the visible, outgoing and upcoming photos are rendered.
- * With "reduce motion" on, the first photo is shown still; "Animationen anhalten" (motion.tsx) keeps
- * the current photo.
+ * `fade`: the photos cross-fade slowly instead (`.is-fade`, job listing heroes).
+ * With "reduce motion" on, the first photo is shown still; "Animationen anhalten" (a11y-toggles.tsx)
+ * keeps the current photo.
  */
 export function PhotoSlideshow({
   slides,
@@ -23,6 +24,8 @@ export function PhotoSlideshow({
   priority = false,
   className = "object-cover",
   offset = 0,
+  fade = false,
+  hold = HOLD_MS,
 }: {
   slides: readonly Slide[];
   sizes: string;
@@ -33,6 +36,10 @@ export function PhotoSlideshow({
   className?: string;
   /** Delay before the first change, so slideshows on the same page don't change in step. */
   offset?: number;
+  /** Slow cross-fade instead of sliding in. */
+  fade?: boolean;
+  /** How long each photo stays (ms). */
+  hold?: number;
 }) {
   const [{ current, previous }, setSlides] = useState<{
     current: number;
@@ -51,13 +58,13 @@ export function PhotoSlideshow({
       }));
     const start = window.setTimeout(() => {
       advance();
-      id = window.setInterval(advance, HOLD_MS);
-    }, HOLD_MS + offset);
+      id = window.setInterval(advance, hold);
+    }, hold + offset);
     return () => {
       window.clearTimeout(start);
       window.clearInterval(id);
     };
-  }, [slides.length, offset, paused]);
+  }, [slides.length, offset, paused, hold]);
 
   const next = (current + 1) % slides.length;
 
@@ -79,7 +86,7 @@ export function PhotoSlideshow({
               : "";
         if (!state && i !== next) return null;
         return (
-          <div key={slide.src} className={`hero-slide ${state}`}>
+          <div key={slide.src} className={`hero-slide ${fade ? "is-fade" : ""} ${state}`}>
             <Image
               src={slide.src}
               // Only the photo on screen is described; the others are hidden until they slide in.
