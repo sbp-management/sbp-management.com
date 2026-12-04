@@ -193,11 +193,9 @@ export default async function JobListingPage({
   const [contactName, contactRole] = job.author.split("|").map((p) => p.trim());
   const contactLink = `mt-1 block text-[0.8125rem] underline decoration-current/30 underline-offset-4 hover:decoration-current ${strong}`;
 
-  /** Recruiting contact with a photo: right of the headline, or under it when the hero has pictures. */
+  /** Recruiting contact with a photo, at the right of the headline. */
   const contact = (
-    <div
-      className={`flex shrink-0 items-center gap-4 ${photos ? "mt-10" : "lg:flex-col lg:items-end lg:text-right"}`}
-    >
+    <div className="flex shrink-0 items-center gap-4 lg:flex-col lg:items-end lg:text-right">
       <div className="size-16 shrink-0 overflow-hidden rounded-full bg-paper ring-1 ring-line sm:size-20">
         <Image
           src={CONTACT_PHOTO}
@@ -239,24 +237,23 @@ export default async function JobListingPage({
       <section
         className={
           photos
-            ? "relative isolate overflow-hidden bg-ink pt-14 pb-20 text-white/80 lg:pt-20 lg:pb-24"
+            ? "relative isolate overflow-hidden bg-ink pt-14 pb-14 text-white/80 lg:pt-20 lg:pb-20"
             : "bg-paper pt-14 pb-14 lg:pt-20 lg:pb-20"
         }
       >
         {photos && (
-          // The listing's pictures, cross-fading slowly; on large screens they fill the right part
-          // and fade into navy behind the text, on phones they sit dimmed behind it.
-          <div aria-hidden className="absolute inset-0 -z-10 lg:left-auto lg:w-[62%]">
+          // The listing's pictures behind the whole hero, cross-fading slowly, dimmed evenly so the
+          // headline and the contact on the right stay readable.
+          <div aria-hidden className="absolute inset-0 -z-10">
             <PhotoSlideshow
               slides={photos.map((src) => ({ src, alt: "" }))}
-              sizes="(min-width: 1024px) 62vw, 100vw"
-              className="object-cover object-[70%_30%]"
+              sizes="100vw"
+              className="object-cover object-[center_30%]"
               priority
               fade
               hold={9000}
             />
-            <div className="hc-scrim-job absolute inset-0 z-[2] bg-ink/80 lg:bg-transparent lg:bg-linear-to-r lg:from-ink lg:from-20% lg:via-ink/80 lg:via-45% lg:to-transparent lg:to-80%" />
-            <div className="absolute inset-x-0 bottom-0 z-[2] h-1/3 bg-linear-to-t from-ink to-transparent" />
+            <div className="hc-scrim-job absolute inset-0 z-[2] bg-ink/70" />
           </div>
         )}
         <Container>
@@ -268,11 +265,11 @@ export default async function JobListingPage({
           </TextLink>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
             <div className="min-w-0">
-              <Eyebrow tone={photos ? "light" : "brand"}>
+              <Eyebrow tone={photos ? "white" : "brand"}>
                 {t.eyebrow} · {jobRegions.germany.openings.ref} {job.category}
               </Eyebrow>
               <h1
-                className={`font-display text-[clamp(2rem,1.3rem+2.4vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em] ${photos ? "max-w-[40rem] text-white" : "max-w-[48rem]"}`}
+                className={`font-display text-[clamp(2rem,1.3rem+2.4vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em] max-w-[48rem] ${photos ? "text-white" : ""}`}
               >
                 {jobTitle(job, locale)}
               </h1>
@@ -293,10 +290,8 @@ export default async function JobListingPage({
                   </dd>
                 </div>
               </dl>
-              {/* With pictures the contact sits under the headline, so it doesn't cover the people. */}
-              {photos && contact}
             </div>
-            {!photos && contact}
+            {contact}
           </div>
         </Container>
         {photos && (

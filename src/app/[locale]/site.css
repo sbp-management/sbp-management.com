@@ -737,10 +737,5 @@
   background: var(--color-paper);
 }
 :root.contrast-high .hc-scrim-job {
-  background: rgb(11 16 51 / 0.9);
-}
-@media (min-width: 64rem) {
-  :root.contrast-high .hc-scrim-job {
-    background: linear-gradient(to right, #0b1033 0 45%, rgb(11 16 51 / 0.85) 60%, transparent 85%);
-  }
+  background: rgb(11 16 51 / 0.88);
 }
