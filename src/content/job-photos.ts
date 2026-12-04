@@ -1,12 +1,11 @@
 /**
  * Hero photos of the Germany job listings: the two pictures (A and B) of the matching recruiting
  * ad (`~/Desktop/Campaigns/New data/Samples_Nikola/masters/`, ad code in the comment), without
- * the ad's text and logo. They are AI-generated, so the hero shows the "KI-generiertes
+ * the ad's text and logo. Specialties without an ad have their own pictures, made in Gemini in the
+ * same style on 2026-12-04 (originals in Claude files → sbp-website → job-hero-images). They are AI-generated, so the hero shows the "KI-generiertes
  * Symbolbild" label (campaign rule). Every photo has the people on the right and calm dark space
  * on the left, where the hero text sits.
- *
- * Listings without a fitting picture (radiology, trauma surgery, gynaecology, general medicine)
- * are left out and keep the plain hero; add them here once their pictures exist.
+ * A listing left out of JOB_PHOTOS keeps the plain hero.
  */
 
 const set = (name: string, count = 2) =>
@@ -29,6 +28,11 @@ const PHOTOS = {
   geriatrics: set("geriatrie-facharzt"), // S15
   gastroenterology: set("gastroenterologie"), // S16 Gastroenterologie
   diabetology: set("diabetologie"), // S16 Diabetologie
+  // Website only (no ad):
+  radiology: set("radiologie"),
+  traumaSurgery: set("unfallchirurgie"),
+  gynecology: set("gynaekologie"),
+  generalMedicine: set("allgemeinmedizin"),
 } as const;
 
 /** Listing slug → its hero photos. */
@@ -64,4 +68,12 @@ export const JOB_PHOTOS: Record<string, readonly string[]> = {
   "assistenzarzt-m-w-d-anaesthesiologie-und-intensivmedizin-in-balingen": PHOTOS.intensive,
   "leitender-oberarzt-m-w-d-allgemeine-innere-medizin-in-albstadt": PHOTOS.internalGeriatrics,
   "assistenzarzt-m-w-d-fuer-die-zusatzweiterbildung-palliativmedizin-in-albstadt": PHOTOS.internalGeriatrics,
+
+  // Their own pictures (website only).
+  "leitender-oberarzt-m-w-d-radiologie-in-albstadt": PHOTOS.radiology,
+  "facharzt-m-w-d-fuer-radiologie-in-albstadt": PHOTOS.radiology,
+  "assistenzarzt-m-w-d-unfallchirurgie-und-orthopaedie-in-balingen": PHOTOS.traumaSurgery,
+  "facharzt-m-w-d-fuer-unfallchirurgie-und-orthopaedie-in-balingen": PHOTOS.traumaSurgery,
+  "assistenzarzt-m-w-d-gynaekologie-und-geburtshilfe-in-balingen": PHOTOS.gynecology,
+  "assistenzarzt-m-w-d-in-weiterbildung-allgemeinmedizin-in-balingen": PHOTOS.generalMedicine,
 };

@@ -96,7 +96,7 @@ const CONTACT_WHATSAPP_HREF = "https://wa.me/491727621292";
 
 /** Review mark (local preview only) on the hero pictures. */
 const PHOTO_NOTE =
-  "Hero pictures reuse the AI images of the Meta ads (2026-12-04). Confirm with Nikola that they may be used on the website too; S08 B, S11 A and S16 B were flagged for his check in the ad review. Listings for radiology, trauma surgery, gynaecology and general medicine have no picture yet.";
+  "Hero pictures reuse the AI images of the Meta ads (2026-12-04). Confirm with Nikola that they may be used on the website too; S08 B, S11 A and S16 B were flagged for his check in the ad review.";
 
 /** Career guide page to link to, by profession. */
 function careerGuidePath(job: JobDetail) {
