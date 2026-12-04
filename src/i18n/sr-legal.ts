@@ -277,7 +277,8 @@ export const srLegal = {
                 "Obrasci sa označenim poljima; greške se prikazuju i čitaju naglas",
                 "Svaka jezička verzija (nemački, engleski, ruski, srpski) je označena kako bi je čitači ekrana pravilno izgovorili",
                 "Uvećanje do 400 % bez horizontalnog pomeranja",
-                "Pokretni sadržaj možete zaustaviti dugmetom „Zaustavi animacije“ (u podnožju stranice i tastaturom odmah na početku stranice). Ako je na vašem uređaju uključeno „Smanji pokrete“, animacije su automatski isključene."
+                "Pokretni sadržaj možete zaustaviti dugmetom „Zaustavi animacije“ (u podnožju stranice i tastaturom odmah na početku stranice). Ako je na vašem uređaju uključeno „Smanji pokrete“, animacije su automatski isključene.",
+                "„Visok kontrast“ (takođe u podnožju i na početku stranice) prikazuje tamniji tekst, jasnije okvire i podvučene linkove. Ako je na vašem uređaju uključeno „Povećaj kontrast“, automatski je uključen."
               ]
             }
           ]

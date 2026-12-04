@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useMotionOff } from "./motion";
+import { useMotionOff } from "./a11y-toggles";
 
 /** `focus`: CSS object-position for the crop, e.g. "center 30%" (defaults to the image classes). */
 export type Slide = { src: string; alt: string; focus?: string };

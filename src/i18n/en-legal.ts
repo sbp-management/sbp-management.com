@@ -278,7 +278,8 @@ export const enLegal = {
                 "Forms with labelled fields; errors are shown and read aloud",
                 "Each language version (German, English, Russian, Serbian) is marked so screen readers pronounce it correctly",
                 "Zoom up to 400% without sideways scrolling",
-                "Moving content can be stopped with “Pause animations” (in the footer, and with the keyboard right at the top of the page). If “Reduce motion” is set on your device, it is off automatically."
+                "Moving content can be stopped with “Pause animations” (in the footer, and with the keyboard right at the top of the page). If “Reduce motion” is set on your device, it is off automatically.",
+                "“High contrast” (also in the footer and at the top of the page) shows darker text, clearer borders and underlined links. If “Increase contrast” is set on your device, it is on automatically."
               ]
             }
           ]

@@ -278,7 +278,8 @@ export const deLegal = {
                 "Formulare mit beschrifteten Feldern; Fehler werden angezeigt und vorgelesen",
                 "Jede Sprachversion (Deutsch, Englisch, Russisch, Serbisch) ist gekennzeichnet, damit Screenreader sie richtig aussprechen",
                 "Vergrößerung bis 400 % ohne seitliches Scrollen",
-                "Bewegte Inhalte lassen sich mit „Animationen anhalten“ stoppen (in der Fußzeile und per Tastatur gleich am Seitenanfang). Ist auf Ihrem Gerät „Bewegung reduzieren“ eingestellt, sind sie automatisch aus."
+                "Bewegte Inhalte lassen sich mit „Animationen anhalten“ stoppen (in der Fußzeile und per Tastatur gleich am Seitenanfang). Ist auf Ihrem Gerät „Bewegung reduzieren“ eingestellt, sind sie automatisch aus.",
+                "„Hoher Kontrast“ (ebenfalls in der Fußzeile und am Seitenanfang) zeigt Texte dunkler, Rahmen deutlicher und Links unterstrichen. Ist auf Ihrem Gerät „Kontrast erhöhen“ eingestellt, ist er automatisch an."
               ]
             }
           ]

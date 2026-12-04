@@ -14,7 +14,7 @@ export function HeroSlideshow() {
     >
       <PhotoSlideshow slides={SLIDES} sizes="100vw" opacity={0.6} priority />
       {/* Readability wash behind the text: grey on the left fading out towards the map; even on small screens. */}
-      <div className="absolute inset-0 z-[3] bg-hero/60 xl:bg-transparent xl:bg-linear-to-r xl:from-hero/85 xl:via-hero/55 xl:via-40% xl:to-transparent xl:to-70%" />
+      <div className="hc-scrim-hero absolute inset-0 z-[3] bg-hero/60 xl:bg-transparent xl:bg-linear-to-r xl:from-hero/85 xl:via-hero/55 xl:via-40% xl:to-transparent xl:to-70%" />
     </div>
   );
 }

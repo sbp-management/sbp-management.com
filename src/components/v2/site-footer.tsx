@@ -4,7 +4,7 @@ import { company } from "@/content/site";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { CookieSettingsButton } from "./analytics";
-import { MotionToggle } from "./motion";
+import { ContrastToggle, MotionToggle } from "./a11y-toggles";
 import { Mosaic } from "./mosaic";
 import { Container } from "./ui";
 
@@ -132,6 +132,9 @@ export function SiteFooter({
                   play={dict.a11y.playMotion}
                   variant="footer"
                 />
+              </li>
+              <li>
+                <ContrastToggle label={dict.a11y.contrast} variant="footer" />
               </li>
             </ul>
           </div>

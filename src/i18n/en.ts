@@ -34,6 +34,7 @@ export const en: Dictionary = {
     comingSoon: "coming soon",
     pauseMotion: "Pause animations",
     playMotion: "Resume animations",
+    contrast: "High contrast",
   },
 
   consent: {

@@ -93,7 +93,7 @@ export function PageHero({
             {visual("100vw", "object-cover object-[center_42%]", true)}
             <div
               aria-hidden
-              className="absolute inset-0 z-[2] bg-paper/80 [clip-path:polygon(0_0,40%_0,60%_100%,0_100%)]"
+              className="hc-scrim-panel absolute inset-0 z-[2] bg-paper/80 [clip-path:polygon(0_0,40%_0,60%_100%,0_100%)]"
             />
           </div>
           {/* The edge: a 5px navy line on the diagonal that fades out softly on both sides. The box spans

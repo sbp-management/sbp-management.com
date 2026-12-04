@@ -33,6 +33,7 @@ export const de = {
     comingSoon: "in Kürze",
     pauseMotion: "Animationen anhalten",
     playMotion: "Animationen fortsetzen",
+    contrast: "Hoher Kontrast",
   },
 
   consent: {

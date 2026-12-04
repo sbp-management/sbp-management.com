@@ -34,6 +34,7 @@ export const sr: Dictionary = {
     comingSoon: "uskoro",
     pauseMotion: "Zaustavi animacije",
     playMotion: "Nastavi animacije",
+    contrast: "Visok kontrast",
   },
 
   consent: {

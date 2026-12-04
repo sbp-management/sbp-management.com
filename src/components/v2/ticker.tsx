@@ -1,4 +1,4 @@
-import { MotionToggle } from "./motion";
+import { MotionToggle } from "./a11y-toggles";
 
 /** Endless band of keywords. The list is rendered twice so the loop is seamless; the copy is hidden from screen readers. */
 export function Ticker({

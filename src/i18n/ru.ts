@@ -33,6 +33,7 @@ export const ru: Dictionary = {
     comingSoon: "скоро",
     pauseMotion: "Остановить анимацию",
     playMotion: "Возобновить анимацию",
+    contrast: "Высокий контраст",
   },
 
   consent: {
