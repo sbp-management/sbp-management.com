@@ -622,7 +622,8 @@ export const dePages = {
   jobListing: {
     eyebrow: "Stellenangebot",
     published: "Veröffentlicht",
-    contact: "Ihr Ansprechpartner",
+    contact: "Ihre Ansprechpartnerin",
+    aiImage: "KI-generiertes Symbolbild",
     back: "Alle Stellenangebote in Deutschland",
     note: "",
     applyTitle: "Jetzt auf diese Stelle bewerben",

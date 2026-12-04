@@ -626,6 +626,7 @@ export const srPages = {
     eyebrow: "Oglas za posao",
     published: "Objavljeno",
     contact: "Vaša kontakt osoba",
+    aiImage: "Ilustracija generisana pomoću VI",
     back: "Svi oglasi u Nemačkoj",
     note: "",
     applyTitle: "Prijavite se za ovo radno mesto",

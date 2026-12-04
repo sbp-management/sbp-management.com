@@ -622,6 +622,7 @@ export const enPages = {
     eyebrow: "Job opening",
     published: "Published",
     contact: "Your contact",
+    aiImage: "AI-generated illustrative image",
     back: "All openings in Germany",
     note: "",
     applyTitle: "Apply for this position",

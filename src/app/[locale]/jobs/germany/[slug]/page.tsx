@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { ContactFormV2 } from "@/components/v2/contact-form";
 import { JsonLd } from "@/components/v2/json-ld";
 import { JobArticle } from "@/components/v2/job-article";
+import { PhotoSlideshow } from "@/components/v2/photo-slideshow";
 import { Reveal } from "@/components/v2/reveal";
+import { Review } from "@/components/v2/review";
 import { ArrowRight, Container, Eyebrow, TextLink } from "@/components/v2/ui";
 import {
   JOB_LOCATION_DETAIL,
@@ -17,6 +19,7 @@ import {
   jobTasks,
   jobTitle,
 } from "@/content/job-text";
+import { JOB_PHOTOS } from "@/content/job-photos";
 import { jobDetails } from "@/content/jobs-data";
 import { company } from "@/content/site";
 import type { Block, JobDetail, Seg } from "@/content/types";
@@ -90,6 +93,10 @@ const CONTACT_PHOTO = "/images/team/ana-zakarashvili-2026-11-19.jpg";
 const CONTACT_EMAIL = "a.zakarashvili@sbp-management.com";
 const CONTACT_WHATSAPP = "+49 172 76 21292";
 const CONTACT_WHATSAPP_HREF = "https://wa.me/491727621292";
+
+/** Review mark (local preview only) on the hero pictures. */
+const PHOTO_NOTE =
+  "Hero pictures reuse the AI images of the Meta ads (2026-12-04). Confirm with Nikola that they may be used on the website too; S08 B, S11 A and S16 B were flagged for his check in the ad review.";
 
 /** Career guide page to link to, by profession. */
 function careerGuidePath(job: JobDetail) {
@@ -180,86 +187,121 @@ export default async function JobListingPage({
         year: "numeric",
       });
   const related = relatedJobs(job);
+  const photos = JOB_PHOTOS[job.slug];
+  const label = photos ? "text-white/85" : "text-muted";
+  const strong = photos ? "text-white" : "text-ink";
+  const [contactName, contactRole] = job.author.split("|").map((p) => p.trim());
+  const contactLink = `mt-1 block text-[0.8125rem] underline decoration-current/30 underline-offset-4 hover:decoration-current ${strong}`;
+
+  /** Recruiting contact with a photo, at the right of the headline. */
+  const contact = (
+    <div className="flex shrink-0 items-center gap-4 lg:flex-col lg:items-end lg:text-right">
+      <div className="size-16 shrink-0 overflow-hidden rounded-full bg-paper ring-1 ring-line sm:size-20">
+        <Image
+          src={CONTACT_PHOTO}
+          alt={contactName ?? job.author}
+          width={80}
+          height={80}
+          sizes="80px"
+          className="size-full object-cover"
+        />
+      </div>
+      <dl className="text-[0.9375rem]">
+        <dt className={`text-[0.75rem] font-bold tracking-[0.1em] uppercase ${label}`}>
+          {t.contact}
+        </dt>
+        <dd lang="de" className={`mt-1 ${strong}`}>
+          {contactName}
+          <span className={`block text-[0.8125rem] ${label}`}>{contactRole}</span>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={`${contactLink} mt-2`}>
+            {CONTACT_EMAIL}
+          </a>
+          <a
+            href={CONTACT_WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={contactLink}
+          >
+            WhatsApp: {CONTACT_WHATSAPP}
+          </a>
+        </dd>
+      </dl>
+    </div>
+  );
 
   return (
     <>
       <JsonLd
         data={jobPosting(job, locale, `${SITE_URL}${jobPath(locale, slug)}`)}
       />
-      <section className="bg-paper pt-14 pb-14 lg:pt-20 lg:pb-20">
+      <section
+        className={
+          photos
+            ? "relative isolate overflow-hidden bg-ink pt-14 pb-14 text-white/80 lg:pt-20 lg:pb-20"
+            : "bg-paper pt-14 pb-14 lg:pt-20 lg:pb-20"
+        }
+      >
+        {photos && (
+          // The listing's pictures behind the whole hero, cross-fading slowly, dimmed evenly so the
+          // headline and the contact on the right stay readable.
+          <div aria-hidden className="absolute inset-0 -z-10">
+            <PhotoSlideshow
+              slides={photos.map((src) => ({ src, alt: "" }))}
+              sizes="100vw"
+              className="object-cover object-[center_30%]"
+              priority
+              fade
+              hold={9000}
+            />
+            <div className="hc-scrim-job absolute inset-0 z-[2] bg-ink/70" />
+          </div>
+        )}
         <Container>
           <TextLink
             href={`${href(locale, "jobsGermany")}#openings`}
-            className="mb-10 text-ink"
+            className={`mb-10 ${photos ? "text-white" : "text-ink"}`}
           >
             {t.back}
           </TextLink>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
             <div className="min-w-0">
-              <Eyebrow>
+              <Eyebrow tone={photos ? "white" : "brand"}>
                 {t.eyebrow} · {jobRegions.germany.openings.ref} {job.category}
               </Eyebrow>
-              <h1 className="max-w-[48rem] font-display text-[clamp(2rem,1.3rem+2.4vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em]">
+              <h1
+                className={`font-display text-[clamp(2rem,1.3rem+2.4vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em] max-w-[48rem] ${photos ? "text-white" : ""}`}
+              >
                 {jobTitle(job, locale)}
               </h1>
               <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-[0.9375rem]">
                 <div>
-                  <dt className="text-[0.75rem] font-bold tracking-[0.1em] text-muted uppercase">
+                  <dt className={`text-[0.75rem] font-bold tracking-[0.1em] uppercase ${label}`}>
                     {t.published}
                   </dt>
-                  <dd className="mt-1 text-ink">{date}</dd>
+                  <dd className={`mt-1 ${strong}`}>{date}</dd>
                 </div>
                 <div>
-                  <dt className="text-[0.75rem] font-bold tracking-[0.1em] text-muted uppercase">
+                  <dt className={`text-[0.75rem] font-bold tracking-[0.1em] uppercase ${label}`}>
                     {jobFilter.department}
                   </dt>
-                  <dd className="mt-1 text-ink">
+                  <dd className={`mt-1 ${strong}`}>
                     {jobFilter.departments[job.department]} ·{" "}
                     {jobCity(job, locale)}
                   </dd>
                 </div>
               </dl>
             </div>
-            {/* Recruiting contact, with a photo, at the right of the headline. */}
-            <div className="flex shrink-0 items-center gap-4 lg:flex-col lg:items-end lg:text-right">
-              <div className="size-16 shrink-0 overflow-hidden rounded-full bg-paper ring-1 ring-line sm:size-20">
-                <Image
-                  src={CONTACT_PHOTO}
-                  alt={job.author.split("|")[0]?.trim() ?? job.author}
-                  width={80}
-                  height={80}
-                  sizes="80px"
-                  className="size-full object-cover"
-                />
-              </div>
-              <dl className="text-[0.9375rem]">
-                <dt className="text-[0.75rem] font-bold tracking-[0.1em] text-muted uppercase">
-                  {t.contact}
-                </dt>
-                <dd lang="de" className="mt-1 text-ink">
-                  {job.author.split("|")[0]?.trim()}
-                  <span className="block text-[0.8125rem] text-muted">
-                    {job.author.split("|")[1]?.trim()}
-                  </span>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="mt-2 block text-[0.8125rem] text-ink underline decoration-current/30 underline-offset-4 hover:decoration-current"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                  <a
-                    href={CONTACT_WHATSAPP_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 block text-[0.8125rem] text-ink underline decoration-current/30 underline-offset-4 hover:decoration-current"
-                  >
-                    WhatsApp: {CONTACT_WHATSAPP}
-                  </a>
-                </dd>
-              </dl>
-            </div>
+            {contact}
           </div>
         </Container>
+        {photos && (
+          // Campaign rule: AI-generated people are always labelled.
+          <Review kind="approve" note={PHOTO_NOTE} inline>
+            <p className="absolute right-4 bottom-3 bg-ink/85 px-2 py-0.5 text-[0.6875rem] text-white sm:right-6">
+              {t.aiImage}
+            </p>
+          </Review>
+        )}
       </section>
 
       <section className="py-16 lg:py-24">

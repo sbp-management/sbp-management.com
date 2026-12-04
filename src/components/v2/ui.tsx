@@ -26,10 +26,11 @@ export function Eyebrow({
   className,
 }: {
   children: React.ReactNode;
-  tone?: "brand" | "teal" | "light";
+  /** "white": on photos, where the lilac of "light" is too faint. */
+  tone?: "brand" | "teal" | "light" | "white";
   className?: string;
 }) {
-  const color = { brand: "text-brand", teal: "text-teal-deep", light: "text-lilac" }[
+  const color = { brand: "text-brand", teal: "text-teal-deep", light: "text-lilac", white: "text-white" }[
     tone
   ];
   return (
