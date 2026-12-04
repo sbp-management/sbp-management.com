@@ -14,12 +14,16 @@ export function ProjectCard({
   locale,
   cta,
   statusLabel,
+  level = "h3",
 }: {
   project: Project;
   locale: Locale;
   cta: string;
   statusLabel: string;
+  /** h2 where the cards come straight after the page title (the Projects page). */
+  level?: "h2" | "h3";
 }) {
+  const Title = level;
   const flag = FLAGS[project.code];
   return (
     <article className="glow-border group relative flex h-full flex-col border border-line bg-white transition-shadow duration-300 hover:shadow-lift">
@@ -95,14 +99,14 @@ export function ProjectCard({
         <p className="text-[0.75rem] font-bold tracking-[0.14em] text-brand uppercase">
           {project.region}
         </p>
-        <h3 className="mt-2 font-display text-[1.75rem] leading-tight md:max-lg:text-[1.375rem] font-medium">
+        <Title className="mt-2 font-display text-[1.75rem] leading-tight md:max-lg:text-[1.375rem] font-medium">
           <Link
             href={href(locale, project.link)}
             className="after:absolute after:inset-0"
           >
             {project.name}
           </Link>
-        </h3>
+        </Title>
         <p className="mt-1 text-[1rem] font-semibold text-ink">
           {project.title}
         </p>

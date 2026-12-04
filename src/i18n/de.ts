@@ -31,6 +31,9 @@ export const de = {
     closeMenu: "Menü schließen",
     language: "Sprache",
     comingSoon: "in Kürze",
+    pauseMotion: "Animationen anhalten",
+    playMotion: "Animationen fortsetzen",
+    contrast: "Hoher Kontrast",
   },
 
   consent: {
@@ -337,6 +340,7 @@ export const de = {
     legal: [
       { label: "Impressum", link: "imprint" },
       { label: "Datenschutz", link: "privacy" },
+      { label: "Barrierefreiheit", link: "accessibility" },
     ],
     gapaAlt: "GAPA – Gütegemeinschaft Anwerbung und Vermittlung von Pflegekräften aus dem Ausland",
     copyright: "SBP Management",

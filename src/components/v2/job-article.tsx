@@ -61,7 +61,7 @@ export function JobArticle({ blocks }: { blocks: ReadonlyArray<Block> }) {
             return (
               <blockquote
                 key={i}
-                className="my-8 border-l-4 border-teal bg-[#e7f3f2] px-6 py-5 font-semibold text-teal"
+                className="my-8 border-l-4 border-teal bg-[#e7f3f2] px-6 py-5 font-semibold text-teal-deep"
               >
                 <Inline segs={b.text} />
               </blockquote>

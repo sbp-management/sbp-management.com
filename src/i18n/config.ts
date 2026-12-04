@@ -55,6 +55,7 @@ export const paths = {
   contact: "/contact",
   privacy: "/privacy",
   imprint: "/imprint",
+  accessibility: "/accessibility",
 } as const;
 
 export type PageKey = keyof typeof paths;
@@ -90,6 +91,7 @@ export const dePaths: Record<PageKey, string> = {
   contact: "/kontakt",
   privacy: "/datenschutz",
   imprint: "/impressum",
+  accessibility: "/barrierefreiheit",
 };
 
 /** Address of a page in a language. */

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useMotionOff } from "./a11y-toggles";
 
 /** `focus`: CSS object-position for the crop, e.g. "center 30%" (defaults to the image classes). */
 export type Slide = { src: string; alt: string; focus?: string };
@@ -12,7 +13,8 @@ const HOLD_MS = 12000; // time each photo stays before the next one slides in
  * Photos sliding through one after another (keyframes in site.css, `.hero-slide`): the
  * incoming photo slides in and settles at 96% of the transition while the outgoing one fades out.
  * Fills its positioned parent. Only the visible, outgoing and upcoming photos are rendered.
- * With "reduce motion" on, the first photo is shown still.
+ * With "reduce motion" on, the first photo is shown still; "Animationen anhalten" (motion.tsx) keeps
+ * the current photo.
  */
 export function PhotoSlideshow({
   slides,
@@ -36,9 +38,10 @@ export function PhotoSlideshow({
     current: number;
     previous: number | null;
   }>({ current: 0, previous: null });
+  const paused = useMotionOff();
 
   useEffect(() => {
-    if (slides.length < 2) return;
+    if (slides.length < 2 || paused) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let id: number | undefined;
     const advance = () =>
@@ -54,7 +57,7 @@ export function PhotoSlideshow({
       window.clearTimeout(start);
       window.clearInterval(id);
     };
-  }, [slides.length, offset]);
+  }, [slides.length, offset, paused]);
 
   const next = (current + 1) % slides.length;
 

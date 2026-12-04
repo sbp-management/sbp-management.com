@@ -248,5 +248,76 @@ export const deLegal = {
         },
       ],
     },
+    accessibility: {
+      meta: {
+        title: "Erklärung zur Barrierefreiheit",
+        description: "Wie barrierefrei die Website von SBP Management ist, welche Einschränkungen es noch gibt und wie Sie uns Barrieren melden können."
+      },
+      eyebrow: "Barrierefreiheit",
+      title: "Erklärung zur Barrierefreiheit",
+      updated: "Stand: 03.12.2026",
+      note: "Wir möchten, dass alle Menschen unsere Website nutzen können – auch mit Seh-, Hör- oder motorischen Einschränkungen.",
+      sections: [
+        {
+          heading: "Unser Anspruch",
+          blocks: [
+            {
+              p: "Wir orientieren uns an den Web Content Accessibility Guidelines (WCAG) 2.2 in der Stufe AA. Neue Seiten und Funktionen prüfen wir vor der Veröffentlichung auf Barrieren."
+            }
+          ]
+        },
+        {
+          heading: "Was die Website bietet",
+          blocks: [
+            {
+              ul: [
+                "Bedienung vollständig mit der Tastatur, mit gut sichtbarer Markierung des gerade ausgewählten Elements",
+                "Ein Link „Zum Inhalt springen“ am Seitenanfang, um die Navigation zu überspringen",
+                "Eine klare Überschriften-Struktur und beschriftete Bereiche für Screenreader",
+                "Textbeschreibungen für Bilder; rein dekorative Bilder werden von Screenreadern übersprungen",
+                "Formulare mit beschrifteten Feldern; Fehler werden angezeigt und vorgelesen",
+                "Jede Sprachversion (Deutsch, Englisch, Russisch, Serbisch) ist gekennzeichnet, damit Screenreader sie richtig aussprechen",
+                "Vergrößerung bis 400 % ohne seitliches Scrollen",
+                "Bewegte Inhalte lassen sich mit „Animationen anhalten“ stoppen (in der Fußzeile und per Tastatur gleich am Seitenanfang). Ist auf Ihrem Gerät „Bewegung reduzieren“ eingestellt, sind sie automatisch aus.",
+                "„Hoher Kontrast“ (ebenfalls in der Fußzeile und am Seitenanfang) zeigt Texte dunkler, Rahmen deutlicher und Links unterstrichen. Ist auf Ihrem Gerät „Kontrast erhöhen“ eingestellt, ist er automatisch an."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Stand der Barrierefreiheit",
+          blocks: [
+            {
+              p: "Die Website ist nach unserer Einschätzung weitgehend barrierefrei. Grundlage ist eine Prüfung im Dezember 2026 mit automatischen Tests sowie Tests mit Tastatur und Vergrößerung."
+            },
+            {
+              h: "Bekannte Einschränkungen"
+            },
+            {
+              ul: [
+                "Ein Test mit Screenreader-Nutzerinnen und -Nutzern steht noch aus.",
+                "Das Kurzformular „Schnellbewerbung“ gibt es nur auf Deutsch.",
+                "Auf verlinkte Angebote anderer Anbieter (z. B. LinkedIn, Instagram, Facebook, WhatsApp) haben wir keinen Einfluss."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Barriere gefunden? Schreiben Sie uns",
+          blocks: [
+            {
+              p: "Wenn Sie auf ein Hindernis stoßen oder Inhalte in einer anderen Form brauchen, melden Sie sich bitte. Wir antworten so schnell wie möglich und helfen Ihnen auch direkt weiter, zum Beispiel bei einer Bewerbung per E-Mail oder Telefon."
+            },
+            {
+              ul: [
+                "E-Mail: info@sbp-management.com",
+                "Telefon: +49 (0)30 437 46 351",
+                "Post: SBP Management e.K., Grußdorfstraße 3a, 13507 Berlin"
+              ]
+            }
+          ]
+        }
+      ]
+    },
   },
 } as const;

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { googleAds } from "@/content/google-ads";
 import { cleanTag, leadChannel } from "@/lib/lead-source";
 
@@ -216,6 +216,7 @@ export function Analytics({ text, privacyHref }: { text: ConsentText; privacyHre
       text={text}
       privacyHref={privacyHref}
       initial={consent ?? { analytics: false, marketing: false }}
+      focus={reopened}
       onDone={() => setReopened(false)}
     />
   );
@@ -225,15 +226,28 @@ function Banner({
   text,
   privacyHref,
   initial,
+  focus,
   onDone,
 }: {
   text: ConsentText;
   privacyHref: string;
   initial: Consent;
+  /** Opened from "Cookie-Einstellungen": move the keyboard focus into the banner and back after. */
+  focus: boolean;
   onDone: () => void;
 }) {
   const [stats, setStats] = useState(initial.analytics);
   const [marketing, setMarketing] = useState(initial.marketing);
+  const title = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (!focus) return;
+    const opener = document.activeElement as HTMLElement | null;
+    title.current?.focus();
+    return () => {
+      if (opener?.isConnected) opener.focus();
+    };
+  }, [focus]);
 
   const decide = (next: Consent) => {
     const before = parse(readRaw());
@@ -264,7 +278,12 @@ function Banner({
       className="fixed inset-x-0 bottom-0 z-[90] max-h-[100dvh] overflow-y-auto p-3 sm:p-5"
     >
       <div className="mx-auto max-w-[44rem] border border-line bg-white p-5 text-text shadow-[0_12px_40px_rgba(11,16,51,0.18)] sm:p-6">
-        <p id="consent-title" className="font-display text-[1.25rem] text-ink">
+        <p
+          id="consent-title"
+          ref={title}
+          tabIndex={-1}
+          className="font-display text-[1.25rem] text-ink outline-none"
+        >
           {text.title}
         </p>
         <p className="mt-2 text-[0.9375rem] leading-relaxed">

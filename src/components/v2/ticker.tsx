@@ -1,5 +1,16 @@
+import { MotionToggle } from "./a11y-toggles";
+
 /** Endless band of keywords. The list is rendered twice so the loop is seamless; the copy is hidden from screen readers. */
-export function Ticker({ items }: { items: readonly string[] }) {
+export function Ticker({
+  items,
+  pause,
+  play,
+}: {
+  items: readonly string[];
+  /** Labels of the pause/play button (dict.a11y.pauseMotion / playMotion). */
+  pause: string;
+  play: string;
+}) {
   const row = (hidden: boolean) => (
     <ul
       aria-hidden={hidden || undefined}
@@ -18,11 +29,12 @@ export function Ticker({ items }: { items: readonly string[] }) {
   );
 
   return (
-    <div className="ticker overflow-hidden border-y border-line-dark bg-ink py-5">
+    <div className="ticker relative overflow-hidden border-y border-line-dark bg-ink py-5">
       <div className="ticker-track">
         {row(false)}
         {row(true)}
       </div>
+      <MotionToggle pause={pause} play={play} variant="ticker" />
     </div>
   );
 }

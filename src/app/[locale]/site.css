@@ -361,7 +361,8 @@
   width: max-content;
   animation: ticker 45s linear infinite;
 }
-.ticker:hover .ticker-track {
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
   animation-play-state: paused;
 }
 @keyframes ticker {
@@ -624,4 +625,99 @@
     animation: none !important;
     opacity: 1;
   }
+}
+
+/*
+ * "Animationen anhalten" (MotionToggle, saved per visitor): every endless animation stops where it
+ * is, for visitors who did not set "reduce motion" on their device but are distracted by it.
+ * The photo slideshows stop in photo-slideshow.tsx.
+ */
+:root.motion-off
+  :is(
+    .tile,
+    .theme-cycle,
+    .route-line,
+    .node-pulse,
+    .ticker-track,
+    .cycle-step,
+    .cycle-step > span,
+    .team-orbit,
+    .drift
+  ) {
+  animation-play-state: paused !important;
+}
+:root.motion-off .map-traveler {
+  display: none;
+}
+
+/*
+ * "Hoher Kontrast" (ContrastToggle, saved per visitor; on by itself when the device asks for more
+ * contrast). Same design, sharper: near-black text, visible borders, underlined links, a thick
+ * two-tone focus ring and calmer backgrounds behind text on photos. Unlayered, so it wins over
+ * the Tailwind utilities without !important.
+ */
+:root.contrast-high {
+  --color-text: #0b1033;
+  --color-muted: #2b3050;
+  --color-line: #6f7389; /* borders and field outlines: 4.6:1 on white */
+  --color-line-dark: #9aa0d0;
+  --color-brand: #2531c9; /* 7.6:1 on white */
+  --color-teal: #0a5f59;
+  --color-teal-deep: #074b46;
+  --color-amber: #6b4600;
+  --color-green: #0f5a3a;
+  --color-hero: #ffffff;
+}
+
+/* Text set lighter on purpose (grey hero lines, translucent white on dark sections) goes solid. */
+:root.contrast-high [class~="text-[#4a5070]"] {
+  color: var(--color-ink);
+}
+:root.contrast-high [class*="text-white/"] {
+  color: #fff;
+}
+:root.contrast-high [class*="decoration-white/"] {
+  text-decoration-color: #fff;
+}
+:root.contrast-high :is([class*="text-teal/"], [class*="text-muted/"]) {
+  color: var(--color-muted);
+}
+:root.contrast-high .placeholder\:text-muted\/70::placeholder {
+  color: var(--color-muted);
+}
+
+/* Translucent borders (outline buttons, cards) become clearly visible. */
+:root.contrast-high :is([class*="border-ink/"], [class*="border-teal/"]) {
+  border-color: currentColor;
+}
+:root.contrast-high [class*="border-white/"] {
+  border-color: #fff;
+}
+
+/* Links are recognisable without colour. Buttons (with a background) and links that wrap a whole
+   card or image keep their look. */
+:root.contrast-high a:not([class*="bg-"], :has(img)) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Thick focus ring that shows on light and dark backgrounds alike: white inside, navy outside. */
+:root.contrast-high :focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 6px #0b1033 !important;
+}
+
+/* Text on photos: the washes behind it become (almost) solid. */
+:root.contrast-high .hc-scrim-hero {
+  background: rgb(255 255 255 / 0.9);
+}
+@media (min-width: 80rem) {
+  :root.contrast-high .hc-scrim-hero {
+    background: linear-gradient(to right, #fff 0 42%, rgb(255 255 255 / 0.85) 58%, transparent 75%);
+  }
+}
+:root.contrast-high .hc-scrim-panel {
+  background: var(--color-paper);
 }
