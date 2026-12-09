@@ -80,6 +80,7 @@ function isoDate(date: string) {
 
 /** occupationalCategory for Google for Jobs, by profession. */
 function occupationalCategory(job: JobDetail) {
+  if (job.custom) return job.occupation;
   if (job.profession === "nurse") return "Registered Nurse";
   if (job.profession === "midwife") return "Midwife";
   return "Physician";
@@ -141,7 +142,8 @@ function jobPosting(job: JobDetail, locale: Locale, url: string) {
         addressCountry: "DE",
       },
     },
-    industry: "Healthcare",
+    industry: job.custom ? job.industry : "Healthcare",
+    ...(job.custom && { employmentType: job.employmentType }),
     occupationalCategory: occupationalCategory(job),
     responsibilities: jobTasks(job, locale).join("; "),
     qualifications: jobProfile(job, locale).join("; "),
@@ -309,14 +311,17 @@ export default async function JobListingPage({
           <Reveal>
             <div className="max-w-[46rem]">
               <JobArticle blocks={jobArticle(job, locale)} />
-              <p className="mt-10">
-                <TextLink
-                  href={href(locale, careerGuidePath(job))}
-                  className="text-ink"
-                >
-                  {jobFilter.guide[job.profession ?? "physician"]}
-                </TextLink>
-              </p>
+              {/* The guides are for doctors, nurses and midwives coming to Germany; not for other jobs. */}
+              {!job.custom && (
+                <p className="mt-10">
+                  <TextLink
+                    href={href(locale, careerGuidePath(job))}
+                    className="text-ink"
+                  >
+                    {jobFilter.guide[job.profession ?? "physician"]}
+                  </TextLink>
+                </p>
+              )}
             </div>
           </Reveal>
           <Reveal className="lg:sticky lg:top-28 lg:self-start">

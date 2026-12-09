@@ -446,6 +446,7 @@ export const srCareers = {
       gynecology: "Ginekologija i akušerstvo",
       intensive: "Intenzivna nega",
       internal: "Interna medicina",
+      logistics: "Magacin i logistika",
       neurology: "Neurologija",
       palliative: "Palijativna medicina",
       pediatrics: "Pedijatrija",

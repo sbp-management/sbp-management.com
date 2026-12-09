@@ -22,6 +22,7 @@ export type JobDepartment =
   | "gynecology"
   | "intensive"
   | "internal"
+  | "logistics"
   | "neurology"
   | "palliative"
   | "pediatrics"
@@ -41,11 +42,24 @@ export type JobProfession = "physician" | "nurse" | "midwife";
 /** A text in each language of the site (de, en, ru, sr). */
 export type JobText = { de: string; en: string; ru: string; sr: string };
 
-/**
- * One open position. The listing text is put together per language from these fields and the
- * shared sentences in job-templates.ts (see job-text.ts), so each job only holds what is specific to it.
- */
-export type JobDetail = {
+/** The full text of a listing that is not built from the shared medical sentences, in one language. */
+export type JobCustomText = {
+  /** Opening paragraphs (each one a paragraph; may start with key facts such as place and hours). */
+  intro: string[];
+  tasksTitle: string;
+  tasks: string[];
+  profileTitle: string;
+  /** Paragraphs under the profile heading. */
+  profile: string[];
+  offerTitle: string;
+  offer: string[];
+  ctaTitle: string;
+  cta: string[];
+  /** Description for search results. */
+  meta: string;
+};
+
+type JobBase = {
   slug: string;
   /** Reference number shown with the listing, e.g. "2026.05". */
   category: string;
@@ -53,24 +67,46 @@ export type JobDetail = {
   date: string;
   /** Contact person shown on the listing. */
   author: string;
-  level: JobLevel;
   /** Department, for grouping and filtering (labels per language in jobFilter.departments). */
   department: JobDepartment;
-  /** Inpatient hospital (default) or an outpatient practice/MVZ — picks the intro/direct-employment wording. */
-  venue?: "hospital" | "practice";
-  /** physician (default), nurse or midwife — picks the professional-licence line in the profile. */
-  profession?: JobProfession;
   /** Job title without the town. */
   title: JobText;
-  /** Where in the hospital, as it completes the sentences in job-templates.ts ("in der Neurologie"). */
-  area: JobText;
-  /** Profile requirement (Oberarzt, Facharzt) or training goal (Assistenzarzt); may be empty. */
-  req: JobText;
   /** Where the job is (Google for Jobs needs it). */
   location: { city: string; postalCode: string; region: string };
   /** ISO date after which the listing is no longer shown as open to search engines. */
   validThrough: string;
 };
+
+/**
+ * One open position in a clinic or practice. The listing text is put together per language from
+ * these fields and the shared sentences in job-templates.ts (see job-text.ts), so each job only
+ * holds what is specific to it.
+ */
+export type TemplateJob = JobBase & {
+  custom?: undefined;
+  level: JobLevel;
+  /** Inpatient hospital (default) or an outpatient practice/MVZ — picks the intro/direct-employment wording. */
+  venue?: "hospital" | "practice";
+  /** physician (default), nurse or midwife — picks the professional-licence line in the profile. */
+  profession?: JobProfession;
+  /** Where in the hospital, as it completes the sentences in job-templates.ts ("in der Neurologie"). */
+  area: JobText;
+  /** Profile requirement (Oberarzt, Facharzt) or training goal (Assistenzarzt); may be empty. */
+  req: JobText;
+};
+
+/** One open position outside medicine (e.g. a project of SBP itself) with its own full text per language. */
+export type CustomJob = JobBase & {
+  custom: { de: JobCustomText; en: JobCustomText; ru: JobCustomText; sr: JobCustomText };
+  /** schema.org employmentType values, e.g. ["FULL_TIME", "TEMPORARY"]. */
+  employmentType: string[];
+  /** schema.org occupationalCategory and industry. */
+  occupation: string;
+  industry: string;
+  profession?: undefined;
+};
+
+export type JobDetail = TemplateJob | CustomJob;
 
 export type LegalDoc = {
   title: string;
