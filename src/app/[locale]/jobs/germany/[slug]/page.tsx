@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/v2/json-ld";
 import { JobArticle } from "@/components/v2/job-article";
 import { PhotoSlideshow } from "@/components/v2/photo-slideshow";
 import { Reveal } from "@/components/v2/reveal";
-import { Review } from "@/components/v2/review";
 import { ArrowRight, Container, Eyebrow, TextLink } from "@/components/v2/ui";
 import {
   JOB_LOCATION_DETAIL,
@@ -94,10 +93,6 @@ const CONTACT_PHOTO = "/images/team/ana-zakarashvili-2026-11-19.jpg";
 const CONTACT_EMAIL = "a.zakarashvili@sbp-management.com";
 const CONTACT_WHATSAPP = "+49 172 76 21292";
 const CONTACT_WHATSAPP_HREF = "https://wa.me/491727621292";
-
-/** Review mark (local preview only) on the hero pictures. */
-const PHOTO_NOTE =
-  "Hero pictures reuse the AI images of the Meta ads (2026-12-04). Confirm with Nikola that they may be used on the website too; S08 B, S11 A and S16 B were flagged for his check in the ad review.";
 
 /** Career guide page to link to, by profession. */
 function careerGuidePath(job: JobDetail) {
@@ -298,11 +293,9 @@ export default async function JobListingPage({
         </Container>
         {photos && (
           // Campaign rule: AI-generated people are always labelled.
-          <Review kind="approve" note={PHOTO_NOTE} inline>
-            <p className="absolute right-4 bottom-3 bg-ink/85 px-2 py-0.5 text-[0.6875rem] text-white sm:right-6">
-              {t.aiImage}
-            </p>
-          </Review>
+          <p className="absolute right-4 bottom-3 bg-ink/85 px-2 py-0.5 text-[0.6875rem] text-white sm:right-6">
+            {t.aiImage}
+          </p>
         )}
       </section>
 
