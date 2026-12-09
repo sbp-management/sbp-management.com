@@ -1063,7 +1063,7 @@ export const jobDetails: JobDetail[] = [
       postalCode: "16348",
       region: "Brandenburg",
     },
-    validThrough: "2027-03-09",
+    validThrough: "2027-02-28",
     employmentType: ["FULL_TIME", "TEMPORARY"],
     occupation: "Warehouse and inventory worker",
     industry: "Medical technology",
