@@ -22,6 +22,10 @@ const fill = (text: string, values: Record<string, string>) =>
 
 const seg = (t: string) => [{ t }];
 
+/** Like seg, with a line break for each "\n" in the text. */
+const lines = (t: string) =>
+  t.split("\n").flatMap((line, i) => (i ? [{ br: 1 as const }, { t: line }] : [{ t: line }]));
+
 /** The region name as written in running text and titles of a language. */
 const jobRegionName = (job: JobDetail, locale: Locale) =>
   jobTemplates[locale].region[job.location.region] ?? job.location.region;
@@ -41,6 +45,7 @@ export const jobTitle = (job: JobDetail, locale: Locale) =>
 
 /** Tasks of the position. */
 export function jobTasks(job: JobDetail, locale: Locale) {
+  if (job.custom) return job.custom[locale].tasks;
   const values = { area: job.area[locale], req: job.req[locale] };
   return jobTemplates[locale].tasks[job.level]
     .map((line) => fill(line, values))
@@ -49,6 +54,7 @@ export function jobTasks(job: JobDetail, locale: Locale) {
 
 /** Profile: the job's own requirement (or the degree for residents), the professional licence, plus the lines every job shares. */
 export function jobProfile(job: JobDetail, locale: Locale) {
+  if (job.custom) return job.custom[locale].profile;
   const t = jobTemplates[locale];
   const profession = job.profession ?? "physician";
   const first = job.level === "AA" ? t.profile.AA : [job.req[locale]];
@@ -59,19 +65,36 @@ export function jobProfile(job: JobDetail, locale: Locale) {
 
 /** SBP's support for the applicant (also given to search engines as the job's benefits). */
 export function jobSupport(job: JobDetail, locale: Locale) {
+  if (job.custom) return job.custom[locale].offer;
   const t = jobTemplates[locale].support;
   return [t.licence[job.profession ?? "physician"], ...t.common];
 }
 
 /** Description for search results (meta description). */
 export const jobMetaDescription = (job: JobDetail, locale: Locale) =>
-  fill(jobTemplates[locale].meta[job.venue ?? "hospital"], {
+  job.custom
+    ? job.custom[locale].meta
+    : fill(jobTemplates[locale].meta[job.venue ?? "hospital"], {
     title: job.title[locale],
     city: jobCity(job, locale),
   });
 
 /** The full listing text in one language. */
 export function jobArticle(job: JobDetail, locale: Locale): Block[] {
+  if (job.custom) {
+    const c = job.custom[locale];
+    return [
+      ...c.intro.map((p): Block => ({ type: "p", text: lines(p) })),
+      { type: "h5", text: seg(c.tasksTitle) },
+      { type: "ul", items: c.tasks.map(seg) },
+      { type: "h5", text: seg(c.profileTitle) },
+      ...c.profile.map((p): Block => ({ type: "p", text: seg(p) })),
+      { type: "h5", text: seg(c.offerTitle) },
+      { type: "ul", items: c.offer.map(seg) },
+      { type: "h5", text: seg(c.ctaTitle) },
+      ...c.cta.map((p): Block => ({ type: "p", text: seg(p) })),
+    ];
+  }
   const t = jobTemplates[locale];
   const venue = job.venue ?? "hospital";
   const regionName = jobRegionName(job, locale);

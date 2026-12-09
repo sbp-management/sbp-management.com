@@ -452,6 +452,7 @@ export const deCareers = {
       gynecology: "Gynäkologie und Geburtshilfe",
       intensive: "Intensivmedizin",
       internal: "Innere Medizin",
+      logistics: "Lager und Logistik",
       neurology: "Neurologie",
       palliative: "Palliativmedizin",
       pediatrics: "Kinder- und Jugendmedizin",

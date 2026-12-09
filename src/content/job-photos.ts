@@ -28,6 +28,7 @@ const PHOTOS = {
   geriatrics: set("geriatrie-facharzt"), // S15
   gastroenterology: set("gastroenterologie"), // S16 Gastroenterologie
   diabetology: set("diabetologie"), // S16 Diabetologie
+  warehouseWandlitz: set("lager-wandlitz"), // L35 Lager Wandlitz
   // Website only (no ad):
   radiology: set("radiologie"),
   traumaSurgery: set("unfallchirurgie"),
@@ -76,4 +77,6 @@ export const JOB_PHOTOS: Record<string, readonly string[]> = {
   "facharzt-m-w-d-fuer-unfallchirurgie-und-orthopaedie-in-balingen": PHOTOS.traumaSurgery,
   "assistenzarzt-m-w-d-gynaekologie-und-geburtshilfe-in-balingen": PHOTOS.gynecology,
   "assistenzarzt-m-w-d-in-weiterbildung-allgemeinmedizin-in-balingen": PHOTOS.generalMedicine,
+  // Same pictures as its Meta ad L35.
+  "lagermitarbeiter-m-w-d-inventur-und-bestandsaufnahme-in-wandlitz": PHOTOS.warehouseWandlitz,
 };

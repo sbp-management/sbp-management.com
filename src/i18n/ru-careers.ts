@@ -451,6 +451,7 @@ export const ruCareers = {
       gynecology: "Гинекология и акушерство",
       intensive: "Интенсивная терапия",
       internal: "Терапия (внутренние болезни)",
+      logistics: "Склад и логистика",
       neurology: "Неврология",
       palliative: "Паллиативная медицина",
       pediatrics: "Педиатрия",
