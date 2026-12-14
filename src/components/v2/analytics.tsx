@@ -249,10 +249,22 @@ function Banner({
     };
   }, [focus]);
 
+  const box = useRef<HTMLDivElement>(null);
+
   const decide = (next: Consent) => {
     const before = parse(readRaw());
+    // On the first visit the banner opened by itself: once it closes, the keyboard focus moves to
+    // the page heading instead of falling back to the top of the document.
+    const fromBanner = !focus && box.current?.contains(document.activeElement);
     save(next);
     onDone();
+    if (fromBanner) {
+      const heading = document.querySelector<HTMLElement>("main h1");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
     const withdrawn =
       (before?.analytics && !next.analytics) || (before?.marketing && !next.marketing);
     if (withdrawn && window.gtag) {
@@ -268,16 +280,17 @@ function Banner({
   };
 
   const btn =
-    "min-w-[9rem] flex-1 border border-ink px-5 py-3 text-[0.9375rem] font-semibold transition-colors sm:flex-none";
+    "min-w-[9rem] flex-1 border border-ink px-4 py-2.5 text-[0.9375rem] sm:px-5 sm:py-3 font-semibold transition-colors sm:flex-none";
 
   return (
     <div
+      ref={box}
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-title"
       className="fixed inset-x-0 bottom-0 z-[90] max-h-[100dvh] overflow-y-auto p-3 sm:p-5"
     >
-      <div className="mx-auto max-w-[44rem] border border-line bg-white p-5 text-text shadow-[0_12px_40px_rgba(11,16,51,0.18)] sm:p-6">
+      <div className="mx-auto max-w-[44rem] border border-line bg-white p-4 text-text shadow-[0_12px_40px_rgba(11,16,51,0.18)] sm:p-6">
         <p
           id="consent-title"
           ref={title}
@@ -286,7 +299,7 @@ function Banner({
         >
           {text.title}
         </p>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed">
+        <p className="mt-2 text-[0.875rem] leading-relaxed sm:text-[0.9375rem]">
           {text.body}{" "}
           <Link href={privacyHref} className="text-brand underline underline-offset-4">
             {text.privacy}
@@ -300,7 +313,7 @@ function Banner({
           ]
             .filter((o) => !!o)
             .map((o) => (
-              <label key={o.id} htmlFor={o.id} className="flex cursor-pointer gap-3 border border-line p-3">
+              <label key={o.id} htmlFor={o.id} className="flex cursor-pointer gap-3 border border-line p-2.5 sm:p-3">
                 <input
                   id={o.id}
                   type="checkbox"
@@ -310,7 +323,7 @@ function Banner({
                 />
                 <span>
                   <span className="block text-[0.9375rem] font-semibold text-ink">{o.label}</span>
-                  <span className="block text-[0.875rem] leading-relaxed">{o.desc}</span>
+                  <span className="block text-[0.8125rem] leading-snug sm:text-[0.875rem] sm:leading-relaxed">{o.desc}</span>
                 </span>
               </label>
             ))}

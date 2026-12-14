@@ -29,7 +29,7 @@ export const enCareers = {
     meta: {
       title: "Nursing jobs in Germany: recognition, visa, open positions",
       description:
-        "Work as a nurse in Germany: recognition of your nursing qualification, German at B2, visa and open positions in hospitals – with personal support from SBP Management.",
+        "Work as a nurse in Germany: recognition of your qualification, German at B2, visa and open hospital positions – with personal support from SBP Management.",
     },
     card: {
       title: "Nurses",
@@ -111,7 +111,7 @@ export const enCareers = {
     meta: {
       title: "Work as a doctor in Germany: licence, language exam, jobs",
       description:
-        "Work as a doctor in Germany: medical licence (Approbation), medical German exam at C1, knowledge test, visa and positions as resident or specialist – with support from SBP Management.",
+        "Work as a doctor in Germany: medical licence (Approbation), medical German C1, knowledge test, visa and open positions – with support from SBP Management.",
     },
     card: {
       title: "Doctors",
@@ -193,7 +193,7 @@ export const enCareers = {
     meta: {
       title: "Work as a midwife in Germany: recognition, language, jobs",
       description:
-        "Work as a midwife in Germany: recognition of your qualification, German at B2, adaptation course or knowledge test and positions in delivery rooms – with support from SBP Management.",
+        "Work as a midwife in Germany: recognition, German at B2, adaptation course or knowledge test and delivery-room positions – with support from SBP Management.",
     },
     card: {
       title: "Midwives",
@@ -269,7 +269,7 @@ export const enCareers = {
     meta: {
       title: "OR, anaesthesia, radiology and lab jobs in Germany",
       description:
-        "Work in Germany as an operating room or anaesthesia technician, radiographer or lab technologist (OTA, ATA, MTR, MTL): recognition, German at B2, visa and positions – with SBP Management.",
+        "Work in Germany as an OR or anaesthesia technician, radiographer or lab technologist: recognition, German at B2, visa and open positions.",
     },
     card: {
       title: "OR, anaesthesia, radiology, lab",
@@ -346,7 +346,7 @@ export const enCareers = {
     meta: {
       title: "Sterile processing (CSSD) jobs in Germany",
       description:
-        "Work in sterile processing (CSSD/AEMP) and with surgical instruments in Germany: qualification, DGSV courses, visa and open positions – with support from SBP Management.",
+        "Work in sterile processing (CSSD/AEMP) in Germany: qualification, DGSV courses, visa and open positions – with support from SBP Management.",
     },
     card: {
       title: "Sterile processing and instruments",

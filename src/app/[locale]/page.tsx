@@ -109,7 +109,7 @@ export default async function HomePage() {
             >
               {hero.lead}
             </p>
-            <p className="hero-in mt-4 text-[#4a5070]" style={at(850)}>
+            <p className="hero-in mt-4 text-ink/85" style={at(850)}>
               {hero.body}
             </p>
             <div
@@ -130,7 +130,7 @@ export default async function HomePage() {
             <div className="hero-in" style={at(1150)}>
               <TextLink
                 href={href(locale, "candidates")}
-                className="mt-6 text-[0.9375rem] text-teal-deep"
+                className="mt-6 text-[0.9375rem] font-semibold text-teal-deep"
               >
                 {hero.candidates}
               </TextLink>

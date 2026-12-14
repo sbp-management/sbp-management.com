@@ -1100,7 +1100,7 @@ export const jobDetails: JobDetail[] = [
         cta: [
           "Dann senden Sie Ihre Bewerbung an SBP-Management e. K., am einfachsten über das Formular auf dieser Seite. Bitte nennen Sie uns kurz Ihre bisherige Berufserfahrung und Ihren frühestmöglichen Eintrittstermin.",
         ],
-        meta: "Lagermitarbeiter (m/w/d) für Inventur und Bestandsaufnahme in Wandlitz (Brandenburg): zwei Stellen, Vollzeit mit 40 Stunden pro Woche, dreimonatiges Projekt im Bereich Medizintechnik.",
+        meta: "Lagermitarbeiter (m/w/d) für Inventur in Wandlitz (Brandenburg): zwei Stellen, Vollzeit, dreimonatiges Projekt in der Medizintechnik.",
       },
       en: {
         intro: [
@@ -1134,7 +1134,7 @@ export const jobDetails: JobDetail[] = [
         cta: [
           "Then send your application to SBP-Management e. K., most easily via the form on this page. Please tell us briefly about your work experience and your earliest possible start date.",
         ],
-        meta: "Warehouse staff (m/f/d) for inventory and stocktaking in Wandlitz (Brandenburg): two positions, full-time with 40 hours per week, a three-month project in medical technology.",
+        meta: "Warehouse staff (m/f/d) for inventory in Wandlitz (Brandenburg): two full-time positions, a three-month project in medical technology.",
       },
       ru: {
         intro: [
@@ -1168,7 +1168,7 @@ export const jobDetails: JobDetail[] = [
         cta: [
           "Отправьте свой отклик в SBP-Management e. K. – проще всего через форму на этой странице. Пожалуйста, кратко опишите свой опыт работы и укажите, с какого числа вы могли бы приступить.",
         ],
-        meta: "Сотрудник склада (м/ж/д) для инвентаризации и учёта запасов в Вандлице (Бранденбург): две позиции, полный день, 40 часов в неделю, трёхмесячный проект в области медицинской техники.",
+        meta: "Сотрудник склада (м/ж/д) для инвентаризации в Вандлице (Бранденбург): две позиции, полный день, проект в медтехнике на три месяца.",
       },
       sr: {
         intro: [
@@ -1202,7 +1202,7 @@ export const jobDetails: JobDetail[] = [
         cta: [
           "Pošaljite prijavu kompaniji SBP-Management e. K., najlakše putem formulara na ovoj stranici. Molimo vas da ukratko navedete svoje radno iskustvo i najraniji mogući datum početka rada.",
         ],
-        meta: "Magacioner (m/ž/d) za inventuru i popis zaliha u Wandlitzu (Brandenburg): dve pozicije, puno radno vreme od 40 sati nedeljno, tromesečni projekat u oblasti medicinske tehnike.",
+        meta: "Magacioner (m/ž/d) za inventuru u Wandlitzu (Brandenburg): dve pozicije, puno radno vreme, tromesečni projekat u medicinskoj tehnici.",
       },
     },
   },

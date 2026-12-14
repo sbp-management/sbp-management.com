@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   allLocales,
   hasLocale,
@@ -30,6 +30,9 @@ export function SiteHeader({
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const open = menuPath === pathname;
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  // Desktop dropdown closed with Escape; it opens again once focus or the mouse leaves its item.
+  const [dismissed, setDismissed] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,9 +41,18 @@ export function SiteHeader({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock page scroll while the mobile menu is open.
+  // Lock page scroll while the mobile menu is open; Escape closes it and returns to the menu button.
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuPath(null);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   // The visible address of this page (German pages report their internal /de route).
@@ -84,7 +96,20 @@ export function SiteHeader({
               const path = href(locale, item.link);
               const children = "children" in item ? item.children : null;
               return (
-                <li key={item.label} className="group relative">
+                <li
+                  key={item.label}
+                  data-dismissed={dismissed === item.label || undefined}
+                  className="group relative"
+                  onKeyDown={(e) => {
+                    if (e.key !== "Escape" || !children) return;
+                    setDismissed(item.label);
+                    (e.currentTarget.firstElementChild as HTMLElement | null)?.focus();
+                  }}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) setDismissed(null);
+                  }}
+                  onMouseLeave={() => setDismissed(null)}
+                >
                   <Link
                     href={path}
                     aria-current={isCurrent(path) ? "page" : undefined}
@@ -96,7 +121,7 @@ export function SiteHeader({
                     )}
                   </Link>
                   {children && (
-                    <div className="invisible absolute top-full left-0 translate-y-2 pt-2 opacity-0 transition-[opacity,visibility,translate] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="invisible absolute top-full left-0 translate-y-2 pt-2 opacity-0 transition-[opacity,translate] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-dismissed:invisible! group-data-dismissed:opacity-0!">
                       <ul className="w-80 border border-line bg-white p-2 shadow-lift">
                         {children.map((child) => (
                           <li key={child.label}>
@@ -145,6 +170,7 @@ export function SiteHeader({
           </Link>
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setMenuPath(open ? null : pathname)}
             aria-expanded={open}
             aria-controls="mobile-menu"

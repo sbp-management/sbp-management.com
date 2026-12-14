@@ -13,7 +13,7 @@ export const en: Dictionary = {
   meta: {
     title: "SBP Management | International Healthcare Projects",
     description:
-      "SBP Management develops and implements international healthcare projects: project management, process optimization, sterile supply, medical technology, vocational education and workforce development. Germany, Serbia, Kazakhstan and Central Asia.",
+      "International healthcare projects: project management, sterile supply, medical technology, education and workforce – in Germany, Serbia and Central Asia.",
   },
 
   notFound: {
@@ -255,7 +255,7 @@ export const en: Dictionary = {
     meta: {
       title: "Jobs",
       description:
-        "Career in Germany and job openings by region: Germany, Serbia, and Kazakhstan & Central Asia. SBP Management supports international healthcare professionals from application to a successful start.",
+        "Healthcare jobs in Germany, Serbia and Central Asia. SBP Management supports international professionals from application to a successful start.",
     },
 
     candidates: {

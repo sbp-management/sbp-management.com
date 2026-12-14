@@ -8,7 +8,7 @@ export const srPages = {
     meta: {
       title: "O nama",
       description:
-        "SBP Management je kompanija sa sedištem u Berlinu za razvoj, vođenje i realizaciju projekata u zdravstvu, koja od 2011. godine sarađuje sa klinikama, institucijama i međunarodnim partnerima.",
+        "SBP Management iz Berlina razvija i realizuje projekte u zdravstvu – od 2011. sa klinikama, institucijama i međunarodnim partnerima.",
     },
     eyebrow: "O nama",
     title: "Međunarodni projekti za jače zdravstvo",
@@ -68,7 +68,7 @@ export const srPages = {
     meta: {
       title: "Oblasti usluga",
       description:
-        "Upravljanje projektima u zdravstvu, optimizacija klinika i procesa, snabdevanje sterilnim materijalom, medicinska tehnika i hirurški instrumenti, obrazovanje i obuka, kao i kadrovska rešenja.",
+        "Upravljanje projektima u zdravstvu, optimizacija procesa, sterilizacija, medicinska tehnika, obrazovanje i obuka, kadrovska rešenja.",
     },
     eyebrow: "Oblasti usluga",
     title: "Kompetencije za zdravstvo, obrazovanje i tehnologiju",
@@ -186,7 +186,7 @@ export const srPages = {
     meta: {
       title: "MASOK Akademija | Srbija",
       description:
-        "MASOK Akademija u Leskovcu: stručno obrazovanje susreće zdravstvo i medicinsku tehniku. Kvalifikacija u oblasti hirurških instrumenata, medicinskih asistenata i snabdevanja sterilnim materijalom.",
+        "MASOK Akademija u Leskovcu: stručno obrazovanje za zdravstvo i medicinsku tehniku – hirurški instrumenti, medicinski asistenti i sterilizacija.",
     },
     code: "RS",
     region: "Srbija",
@@ -313,7 +313,7 @@ export const srPages = {
     meta: {
       title: "Klinički i procesni projekti | Nemačka",
       description:
-        "SBP Management podržava klinike u Nemačkoj u analizi struktura, poboljšanju međusobnih veza i razvoju održivih rešenja za organizaciju, kadrove i operativne procese.",
+        "SBP Management podržava klinike u Nemačkoj: analiza struktura, bolja saradnja i održiva rešenja za organizaciju i kadrove.",
     },
     code: "DE",
     region: "Nemačka",
@@ -403,7 +403,7 @@ export const srPages = {
     meta: {
       title: "Kadrovska rešenja",
       description:
-        "Međunarodni stručnjaci i kadrovska rešenja: održiv razvoj kadrova za klinike, od prvog kontakta, preko priznavanja kvalifikacija i vize, do integracije u klinički svakodnevni rad.",
+        "Međunarodni stručnjaci za klinike: održiv razvoj kadrova od prvog kontakta, preko priznavanja i vize, do integracije u svakodnevni rad.",
     },
     eyebrow: "Oblast usluga · Nemačka",
     title: "Međunarodni stručnjaci i kadrovska rešenja",

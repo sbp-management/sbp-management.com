@@ -121,8 +121,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title} in {city}: Direktanstellung, keine Zeitarbeit. Kostenlose Begleitung bei der Anerkennung, Visum und Umzug. Jetzt bewerben.",
-      practice: "{title} in {city}: Direktanstellung in einer ambulanten Praxis, keine Zeitarbeit. Kostenlose Begleitung bei der Anerkennung, Visum und Umzug. Jetzt bewerben.",
+      hospital: "{title} in {city}: Direktanstellung, keine Zeitarbeit. Kostenlose Hilfe bei Anerkennung, Visum und Umzug.",
+      practice: "{title} in {city}: Direktanstellung in der Praxis, keine Zeitarbeit. Kostenlose Hilfe bei Anerkennung, Visum und Umzug.",
     },
     city: {
       Balingen: "Balingen",
@@ -230,8 +230,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title} in {city}, Germany: hired directly by the hospital, no agency. Free help with professional recognition, visa and relocation.",
-      practice: "{title} in {city}, Germany: hired directly by the practice, no agency. Free help with professional recognition, visa and relocation.",
+      hospital: "{title} in {city}, Germany: direct hire, no agency. Free help with recognition, visa and relocation.",
+      practice: "{title} in {city}, Germany: direct hire by the practice. Free help with recognition, visa and relocation.",
     },
     city: {
       Balingen: "Balingen",
@@ -340,8 +340,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title}, {city}: договор напрямую с клиникой. Бесплатная помощь с признанием квалификации, визой и переездом.",
-      practice: "{title}, {city}: договор напрямую с практикой. Бесплатная помощь с признанием квалификации, визой и переездом.",
+      hospital: "{title}, {city}: прямой договор с клиникой. Бесплатно помогаем с признанием, визой и переездом.",
+      practice: "{title}, {city}: прямой договор с практикой. Бесплатно помогаем с признанием, визой и переездом.",
     },
     city: {
       Balingen: "Балинген",
@@ -449,8 +449,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title}, {city}: direktno u klinici, bez agencije. Besplatna pomoć oko priznavanja kvalifikacije, vize i selidbe.",
-      practice: "{title}, {city}: direktno u praksi, bez agencije. Besplatna pomoć oko priznavanja kvalifikacije, vize i selidbe.",
+      hospital: "{title}, {city}: direktno u klinici, bez agencije. Besplatna pomoć oko priznavanja, vize i selidbe.",
+      practice: "{title}, {city}: direktno u praksi, bez agencije. Besplatna pomoć oko priznavanja, vize i selidbe.",
     },
     city: {
       Balingen: "Balingen",
