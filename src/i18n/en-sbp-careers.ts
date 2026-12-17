@@ -15,6 +15,8 @@ export const enSbpCareers = {
       { label: "Office", value: "Ground floor, step-free" },
     ],
     apply: "Apply now",
+    /** Short pointer on the Jobs page, for visitors who look for a job in SBP's own office. */
+    jobsTeaser: { question: "Would you like to work at SBP itself? We are looking for back office support at our office in Berlin-Tegel.", label: "Careers at SBP" },
 
     about: {
       eyebrow: "About SBP Management",

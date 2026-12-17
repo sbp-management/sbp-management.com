@@ -19,6 +19,8 @@ export const deSbpCareers = {
       { label: "Büro", value: "Ebenerdig und barrierefrei" },
     ],
     apply: "Jetzt bewerben",
+    /** Short pointer on the Jobs page, for visitors who look for a job in SBP's own office. */
+    jobsTeaser: { question: "Sie möchten selbst bei SBP arbeiten? Für unser Büro in Berlin-Tegel suchen wir Verstärkung im Backoffice.", label: "Karriere bei SBP" },
 
     about: {
       eyebrow: "Über SBP Management",

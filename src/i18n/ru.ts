@@ -77,6 +77,7 @@ export const ru: Dictionary = {
       },
       { label: "Для клиник & учреждений", link: "hospitals" },
       { label: "Вакансии", link: "jobs" },
+      { label: "Карьера в SBP", link: "sbpCareers" },
     ],
     contact: "Контакты",
   },

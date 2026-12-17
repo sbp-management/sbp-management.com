@@ -78,6 +78,7 @@ export const sr: Dictionary = {
       },
       { label: "Za klinike i institucije", link: "hospitals" },
       { label: "Poslovi", link: "jobs" },
+      { label: "Karijera u SBP-u", link: "sbpCareers" },
     ],
     contact: "Kontakt",
   },

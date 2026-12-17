@@ -78,6 +78,7 @@ export const en: Dictionary = {
       },
       { label: "For Hospitals & Institutions", link: "hospitals" },
       { label: "Jobs", link: "jobs" },
+      { label: "Careers at SBP", link: "sbpCareers" },
     ],
     contact: "Contact",
   },

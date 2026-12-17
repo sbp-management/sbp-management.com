@@ -15,6 +15,8 @@ export const srSbpCareers = {
       { label: "Kancelarija", value: "Prizemlje, bez stepenica" },
     ],
     apply: "Prijavite se",
+    /** Short pointer on the Jobs page, for visitors who look for a job in SBP's own office. */
+    jobsTeaser: { question: "Želite da radite u samom SBP-u? Za našu kancelariju u Berlinu-Tegelu tražimo pojačanje u bek-ofisu.", label: "Karijera u SBP-u" },
 
     about: {
       eyebrow: "O SBP Management-u",
