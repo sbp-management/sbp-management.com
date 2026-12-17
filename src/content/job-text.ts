@@ -79,7 +79,6 @@ export const jobMetaDescription = (job: JobDetail, locale: Locale) =>
     city: jobCity(job, locale),
   });
 
-/** The full listing text in one language. */
 const NUMBER_LOCALE: Record<Locale, string> = { de: "de-DE", en: "en-GB", ru: "ru-RU", sr: "de-DE" };
 
 /** "Vergütung: ab 4.800 € brutto im Monat." – the pay line shown under the opening sentence. */
@@ -91,6 +90,7 @@ export function jobSalaryLine(salary: JobSalary, locale: Locale) {
   return `${s.label}: ${sum} ${per}${salary.profitShare ? ` ${s.profitShare}` : ""}.`;
 }
 
+/** The full listing text in one language. */
 export function jobArticle(job: JobDetail, locale: Locale): Block[] {
   if (job.custom) {
     const c = job.custom[locale];

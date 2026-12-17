@@ -45,7 +45,7 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       hospital: "Für eine Klinik in {city}{region} suchen wir {role} {area} in Vollzeit.",
       practice: "Für eine ambulante Praxis in {city}{region} suchen wir {role} {area} in Vollzeit.",
     },
-      salary: { label: "Vergütung", from: "ab {amount} €", fixed: "{amount} €", month: "brutto im Monat", year: "brutto im Jahr", profitShare: "plus Gewinnbeteiligung" },
+    salary: { label: "Vergütung", from: "ab {amount} €", fixed: "{amount} €", month: "brutto im Monat", year: "brutto im Jahr", profitShare: "plus Gewinnbeteiligung" },
     role: {
       OA: "eine Oberärztin oder einen Oberarzt (m/w/d)",
       LOA: "eine Leitende Oberärztin oder einen Leitenden Oberarzt (m/w/d)",
@@ -156,7 +156,7 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       hospital: "For a hospital in {city}{region}, we are looking for {role} {area} (full-time).",
       practice: "For an outpatient practice in {city}{region}, we are looking for {role} {area} (full-time).",
     },
-      salary: { label: "Salary", from: "from €{amount}", fixed: "€{amount}", month: "gross per month", year: "gross per year", profitShare: "plus profit sharing" },
+    salary: { label: "Salary", from: "from €{amount}", fixed: "€{amount}", month: "gross per month", year: "gross per year", profitShare: "plus profit sharing" },
     role: {
       OA: "a senior physician (m/f/d)",
       LOA: "a senior consultant (m/f/d)",
@@ -266,7 +266,7 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       hospital: "Для клиники в городе {city}{region} мы ищем {role} для работы {area} (полная занятость).",
       practice: "Для амбулаторной практики в городе {city}{region} мы ищем {role} для работы {area} (полная занятость).",
     },
-      salary: { label: "Оплата", from: "от {amount} €", fixed: "{amount} €", month: "брутто в месяц", year: "брутто в год", profitShare: "плюс участие в прибыли" },
+    salary: { label: "Оплата", from: "от {amount} €", fixed: "{amount} €", month: "брутто в месяц", year: "брутто в год", profitShare: "плюс участие в прибыли" },
     role: {
       OA: "старшего врача (Oberarzt, м/ж/д)",
       LOA: "ведущего старшего врача (Leitender Oberarzt, м/ж/д)",
@@ -377,7 +377,7 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       hospital: "Za kliniku u gradu {city}{region} tražimo {role} {area} (puno radno vreme).",
       practice: "Za ambulantnu praksu u gradu {city}{region} tražimo {role} {area} (puno radno vreme).",
     },
-      salary: { label: "Plata", from: "od {amount} €", fixed: "{amount} €", month: "bruto mesečno", year: "bruto godišnje", profitShare: "plus učešće u dobiti" },
+    salary: { label: "Plata", from: "od {amount} €", fixed: "{amount} €", month: "bruto mesečno", year: "bruto godišnje", profitShare: "plus učešće u dobiti" },
     role: {
       OA: "starijeg lekara (Oberarzt, m/ž/d)",
       LOA: "vodećeg starijeg lekara (Leitender Oberarzt, m/ž/d)",
