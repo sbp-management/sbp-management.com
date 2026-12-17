@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/v2/reveal";
 import { FLAGS, REGION_PATTERNS } from "@/components/v2/flags";
 import { Mosaic } from "@/components/v2/mosaic";
-import { ArrowRight, Container, Eyebrow, Heading } from "@/components/v2/ui";
+import { ArrowRight, Container, Eyebrow, Heading, TextLink } from "@/components/v2/ui";
 import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JobsPage() {
   const locale = await getLocale();
   const dict = await getDictionary();
-  const { jobs } = dict;
+  const { jobs, sbpCareers } = dict;
   const { boards } = jobs;
 
   return (
@@ -98,6 +98,14 @@ export default async function JobsPage() {
               </Reveal>
             ))}
           </ul>
+
+          {/* For visitors looking for a job in SBP's own office rather than in a hospital. */}
+          <Reveal className="mt-12 flex flex-col gap-3 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:mt-16">
+            <p className="text-[1.0625rem]">{sbpCareers.jobsTeaser.question}</p>
+            <TextLink href={href(locale, "sbpCareers")} className="shrink-0 text-ink">
+              {sbpCareers.jobsTeaser.label}
+            </TextLink>
+          </Reveal>
         </Container>
       </section>
     </>

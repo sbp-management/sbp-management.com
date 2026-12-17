@@ -15,6 +15,8 @@ export const ruSbpCareers = {
       { label: "Офис", value: "Первый этаж, без ступеней" },
     ],
     apply: "Откликнуться",
+    /** Short pointer on the Jobs page, for visitors who look for a job in SBP's own office. */
+    jobsTeaser: { question: "Хотите работать в самой SBP? В наш офис в Берлине-Тегеле мы ищем сотрудника бэк-офиса.", label: "Карьера в SBP" },
 
     about: {
       eyebrow: "О SBP Management",
