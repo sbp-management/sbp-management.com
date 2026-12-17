@@ -5,6 +5,8 @@ import type { JobLevel, JobProfession } from "./types";
 export type JobTemplates = {
   /** Opening sentence: {city}, {role}, {area}; separate wording for a hospital vs. an outpatient practice/MVZ. */
   intro: { hospital: string; practice: string };
+  /** Pay line after the opening sentence: {amount} is the formatted number. */
+  salary: { label: string; from: string; fixed: string; month: string; year: string; profitShare: string };
   /** How the position is named in the opening sentence, per level. */
   role: Record<JobLevel, string>;
   /** Direct employment, no agency; separate wording for a hospital vs. an outpatient practice/MVZ. */
@@ -40,9 +42,10 @@ export type JobTemplates = {
 export const jobTemplates: Record<Locale, JobTemplates> = {
   de: {
     intro: {
-      hospital: "Für eine Klinik in {city}{region} suchen wir {role} {area}.",
-      practice: "Für eine ambulante Praxis in {city}{region} suchen wir {role} {area}.",
+      hospital: "Für eine Klinik in {city}{region} suchen wir {role} {area} in Vollzeit.",
+      practice: "Für eine ambulante Praxis in {city}{region} suchen wir {role} {area} in Vollzeit.",
     },
+    salary: { label: "Vergütung", from: "ab {amount} €", fixed: "{amount} €", month: "brutto im Monat", year: "brutto im Jahr", profitShare: "plus Gewinnbeteiligung" },
     role: {
       OA: "eine Oberärztin oder einen Oberarzt (m/w/d)",
       LOA: "eine Leitende Oberärztin oder einen Leitenden Oberarzt (m/w/d)",
@@ -121,8 +124,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title} in {city}: Direktanstellung, keine Zeitarbeit. Kostenlose Begleitung bei der Anerkennung, Visum und Umzug. Jetzt bewerben.",
-      practice: "{title} in {city}: Direktanstellung in einer ambulanten Praxis, keine Zeitarbeit. Kostenlose Begleitung bei der Anerkennung, Visum und Umzug. Jetzt bewerben.",
+      hospital: "{title} in {city}: Direktanstellung, keine Zeitarbeit. Kostenlose Hilfe bei Anerkennung, Visum und Umzug.",
+      practice: "{title} in {city}: Direktanstellung in der Praxis, keine Zeitarbeit. Kostenlose Hilfe bei Anerkennung, Visum und Umzug.",
     },
     city: {
       Balingen: "Balingen",
@@ -150,9 +153,10 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
   },
   en: {
     intro: {
-      hospital: "For a hospital in {city}{region}, we are looking for {role} {area}.",
-      practice: "For an outpatient practice in {city}{region}, we are looking for {role} {area}.",
+      hospital: "For a hospital in {city}{region}, we are looking for {role} {area} (full-time).",
+      practice: "For an outpatient practice in {city}{region}, we are looking for {role} {area} (full-time).",
     },
+    salary: { label: "Salary", from: "from €{amount}", fixed: "€{amount}", month: "gross per month", year: "gross per year", profitShare: "plus profit sharing" },
     role: {
       OA: "a senior physician (m/f/d)",
       LOA: "a senior consultant (m/f/d)",
@@ -230,8 +234,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title} in {city}, Germany: hired directly by the hospital, no agency. Free help with professional recognition, visa and relocation.",
-      practice: "{title} in {city}, Germany: hired directly by the practice, no agency. Free help with professional recognition, visa and relocation.",
+      hospital: "{title} in {city}, Germany: direct hire, no agency. Free help with recognition, visa and relocation.",
+      practice: "{title} in {city}, Germany: direct hire by the practice. Free help with recognition, visa and relocation.",
     },
     city: {
       Balingen: "Balingen",
@@ -259,9 +263,10 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
   },
   ru: {
     intro: {
-      hospital: "Для клиники в городе {city}{region} мы ищем {role} для работы {area}.",
-      practice: "Для амбулаторной практики в городе {city}{region} мы ищем {role} для работы {area}.",
+      hospital: "Для клиники в городе {city}{region} мы ищем {role} для работы {area} (полная занятость).",
+      practice: "Для амбулаторной практики в городе {city}{region} мы ищем {role} для работы {area} (полная занятость).",
     },
+    salary: { label: "Оплата", from: "от {amount} €", fixed: "{amount} €", month: "брутто в месяц", year: "брутто в год", profitShare: "плюс участие в прибыли" },
     role: {
       OA: "старшего врача (Oberarzt, м/ж/д)",
       LOA: "ведущего старшего врача (Leitender Oberarzt, м/ж/д)",
@@ -340,8 +345,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title}, {city}: договор напрямую с клиникой. Бесплатная помощь с признанием квалификации, визой и переездом.",
-      practice: "{title}, {city}: договор напрямую с практикой. Бесплатная помощь с признанием квалификации, визой и переездом.",
+      hospital: "{title}, {city}: прямой договор с клиникой. Бесплатно помогаем с признанием, визой и переездом.",
+      practice: "{title}, {city}: прямой договор с практикой. Бесплатно помогаем с признанием, визой и переездом.",
     },
     city: {
       Balingen: "Балинген",
@@ -369,9 +374,10 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
   },
   sr: {
     intro: {
-      hospital: "Za kliniku u gradu {city}{region} tražimo {role} {area}.",
-      practice: "Za ambulantnu praksu u gradu {city}{region} tražimo {role} {area}.",
+      hospital: "Za kliniku u gradu {city}{region} tražimo {role} {area} (puno radno vreme).",
+      practice: "Za ambulantnu praksu u gradu {city}{region} tražimo {role} {area} (puno radno vreme).",
     },
+    salary: { label: "Plata", from: "od {amount} €", fixed: "{amount} €", month: "bruto mesečno", year: "bruto godišnje", profitShare: "plus učešće u dobiti" },
     role: {
       OA: "starijeg lekara (Oberarzt, m/ž/d)",
       LOA: "vodećeg starijeg lekara (Leitender Oberarzt, m/ž/d)",
@@ -449,8 +455,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
       ],
     },
     meta: {
-      hospital: "{title}, {city}: direktno u klinici, bez agencije. Besplatna pomoć oko priznavanja kvalifikacije, vize i selidbe.",
-      practice: "{title}, {city}: direktno u praksi, bez agencije. Besplatna pomoć oko priznavanja kvalifikacije, vize i selidbe.",
+      hospital: "{title}, {city}: direktno u klinici, bez agencije. Besplatna pomoć oko priznavanja, vize i selidbe.",
+      practice: "{title}, {city}: direktno u praksi, bez agencije. Besplatna pomoć oko priznavanja, vize i selidbe.",
     },
     city: {
       Balingen: "Balingen",

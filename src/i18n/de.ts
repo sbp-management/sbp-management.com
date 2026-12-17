@@ -12,7 +12,7 @@ export const de = {
   meta: {
     title: "SBP Management | Internationale Gesundheitsprojekte",
     description:
-      "SBP Management entwickelt und realisiert internationale Projekte im Gesundheitswesen: Projektmanagement, Prozessoptimierung, Sterilgutversorgung, Medizintechnik, berufliche Bildung und Fachkräfteentwicklung. Deutschland, Serbien, Kasachstan und Zentralasien.",
+      "Internationale Gesundheitsprojekte: Projektmanagement, Sterilgutversorgung, Medizintechnik, Bildung und Fachkräfte – Deutschland, Serbien, Zentralasien.",
   },
 
   notFound: {
@@ -254,7 +254,7 @@ export const de = {
     meta: {
       title: "Jobs",
       description:
-        "Karriere in Deutschland und Stellenangebote nach Region: Deutschland, Serbien sowie Kasachstan & Zentralasien. SBP Management begleitet internationale Fachkräfte im Gesundheitswesen von der Bewerbung bis zum erfolgreichen Start.",
+        "Stellenangebote im Gesundheitswesen in Deutschland, Serbien und Zentralasien. SBP Management begleitet internationale Fachkräfte bis zum erfolgreichen Start.",
     },
 
     candidates: {

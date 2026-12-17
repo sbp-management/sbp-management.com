@@ -19,6 +19,7 @@ import {
   jobTitle,
 } from "@/content/job-text";
 import { JOB_PHOTOS } from "@/content/job-photos";
+import { jobTemplates } from "@/content/job-templates";
 import { jobDetails } from "@/content/jobs-data";
 import { company } from "@/content/site";
 import type { Block, JobDetail, Seg } from "@/content/types";
@@ -106,6 +107,8 @@ function careerGuidePath(job: JobDetail) {
  * the contact, the hospital is not named.
  */
 function jobPosting(job: JobDetail, locale: Locale, url: string) {
+  // The Bundesland as written in German addresses ("Hessen", not the English "Hesse" stored on the job).
+  const region = jobTemplates.de.region[job.location.region] ?? job.location.region;
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",
@@ -121,7 +124,7 @@ function jobPosting(job: JobDetail, locale: Locale, url: string) {
     hiringOrganization: {
       "@type": "Organization",
       name: company.name,
-      sameAs: SITE_URL,
+      url: SITE_URL,
       logo: `${SITE_URL}/images/sbp-logo.png`,
     },
     jobLocation: {
@@ -132,13 +135,26 @@ function jobPosting(job: JobDetail, locale: Locale, url: string) {
         // locality and the postal code are left out rather than publishing a wrong/fake one.
         ...(JOB_LOCATION_DETAIL === "exact"
           ? { addressLocality: job.location.city, postalCode: job.location.postalCode }
-          : { addressLocality: job.location.region }),
-        addressRegion: job.location.region,
+          : { addressLocality: region }),
+        addressRegion: region,
         addressCountry: "DE",
       },
     },
     industry: job.custom ? job.industry : "Healthcare",
-    ...(job.custom && { employmentType: job.employmentType }),
+    // Listings from the template are full-time (owner, 2026-12-17); own-text listings carry their own type.
+    employmentType: job.custom ? job.employmentType : ["FULL_TIME"],
+    ...(!job.custom &&
+      job.salary && {
+        baseSalary: {
+          "@type": "MonetaryAmount",
+          currency: "EUR",
+          value: {
+            "@type": "QuantitativeValue",
+            unitText: job.salary.per,
+            ...(job.salary.from ? { minValue: job.salary.amount } : { value: job.salary.amount }),
+          },
+        },
+      }),
     occupationalCategory: occupationalCategory(job),
     responsibilities: jobTasks(job, locale).join("; "),
     qualifications: jobProfile(job, locale).join("; "),

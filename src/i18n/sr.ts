@@ -13,7 +13,7 @@ export const sr: Dictionary = {
   meta: {
     title: "SBP Management | Međunarodni projekti u zdravstvu",
     description:
-      "SBP Management razvija i realizuje međunarodne projekte u zdravstvu: upravljanje projektima, optimizacija procesa, snabdevanje sterilnim materijalom, medicinska tehnika, stručno obrazovanje i razvoj kadrova. Nemačka, Srbija, Kazahstan i Centralna Azija.",
+      "Međunarodni projekti u zdravstvu: upravljanje projektima, sterilizacija, medicinska tehnika, obrazovanje i kadrovi – Nemačka, Srbija i Centralna Azija.",
   },
 
   notFound: {
@@ -255,7 +255,7 @@ export const sr: Dictionary = {
     meta: {
       title: "Poslovi",
       description:
-        "Karijera u Nemačkoj i oglasi za posao po regionima: Nemačka, Srbija i Kazahstan & Centralna Azija. SBP Management prati međunarodne zdravstvene stručnjake od prijave do uspešnog početka rada.",
+        "Poslovi u zdravstvu u Nemačkoj, Srbiji i Centralnoj Aziji. SBP Management prati međunarodne stručnjake od prijave do uspešnog početka rada.",
     },
 
     candidates: {

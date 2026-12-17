@@ -34,7 +34,7 @@ export const srCareers = {
     meta: {
       title: "Posao medicinska sestra u Nemačkoj: priznavanje, viza",
       description:
-        "Rad u Nemačkoj za medicinske sestre i tehničare: priznavanje diplome, nemački B2, viza i otvorena radna mesta u klinikama – uz ličnu podršku SBP Management-a.",
+        "Rad u Nemačkoj za medicinske sestre i tehničare: priznavanje diplome, nemački B2, viza i radna mesta u klinikama – uz podršku SBP Management-a.",
     },
     card: {
       title: "Medicinske sestre i tehničari",
@@ -116,7 +116,7 @@ export const srCareers = {
     meta: {
       title: "Lekar u Nemačkoj: aprobacija, Fachsprachprüfung, posao",
       description:
-        "Lekar u Nemačkoj: aprobacija, stručni ispit iz nemačkog na nivou C1, ispit znanja, viza i posao lekara na specijalizaciji ili specijaliste – uz SBP Management.",
+        "Lekar u Nemačkoj: aprobacija, stručni nemački C1, ispit znanja, viza i posao na specijalizaciji ili kao specijalista – uz SBP Management.",
     },
     card: {
       title: "Lekarke i lekari",
@@ -274,7 +274,7 @@ export const srCareers = {
     meta: {
       title: "OTA, ATA, MTR, MTL: posao i rad u Nemačkoj",
       description:
-        "Rad u Nemačkoj kao OTA, ATA, MTR ili MTL: priznavanje diplome, nemački B2, viza i posao u OP sali, anesteziji, radiologiji i laboratoriji – uz SBP Management.",
+        "Rad u Nemačkoj kao OTA, ATA, MTR ili MTL: priznavanje diplome, nemački B2, viza i posao u OP sali, anesteziji, radiologiji i laboratoriji.",
     },
     card: {
       title: "Operaciona sala, anestezija, radiologija, laboratorija",
@@ -350,7 +350,7 @@ export const srCareers = {
     meta: {
       title: "Sterilizacija – posao u Nemačkoj (AEMP/ZSVA)",
       description:
-        "Posao u sterilizaciji (AEMP/ZSVA) i sa hirurškim instrumentima u Nemačkoj: kvalifikacija, Fachkunde kursevi, viza i radna mesta – uz podršku SBP Management-a.",
+        "Posao u sterilizaciji (AEMP/ZSVA) u Nemačkoj: kvalifikacija, Fachkunde kursevi, viza i radna mesta – uz podršku SBP Management-a.",
     },
     card: {
       title: "Sterilizacija i instrumenti",

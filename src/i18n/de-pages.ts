@@ -8,7 +8,7 @@ export const dePages = {
     meta: {
       title: "Über uns",
       description:
-        "SBP Management ist ein in Berlin ansässiges Unternehmen für Entwicklung, Steuerung und Umsetzung von Projekten im Gesundheitswesen und arbeitet seit 2011 mit Kliniken, Institutionen und internationalen Partnern zusammen.",
+        "SBP Management aus Berlin entwickelt, steuert und setzt Projekte im Gesundheitswesen um – seit 2011 mit Kliniken, Institutionen und internationalen Partnern.",
     },
     eyebrow: "Über uns",
     title: "Internationale Projekte für ein stärkeres Gesundheitswesen",
@@ -67,7 +67,7 @@ export const dePages = {
     meta: {
       title: "Leistungsfelder",
       description:
-        "Projektmanagement im Gesundheitswesen, Klinik- und Prozessoptimierung, Sterilgutversorgung, Medizintechnik und chirurgische Instrumente, Bildung und Training sowie Personallösungen.",
+        "Projektmanagement im Gesundheitswesen, Prozessoptimierung, Sterilgutversorgung, Medizintechnik, Bildung und Training sowie Personallösungen.",
     },
     eyebrow: "Leistungsfelder",
     title: "Kompetenzen für Gesundheit, Bildung und\u00A0Technologie",
@@ -185,7 +185,7 @@ export const dePages = {
     meta: {
       title: "MASOK Akademija | Serbien",
       description:
-        "MASOK Akademija in Leskovac: Berufliche Bildung trifft Gesundheitswesen und Medizintechnik. Qualifizierung für chirurgische Instrumente, Medizinische Fachangestellte und Sterilgutversorgung.",
+        "MASOK Akademija in Leskovac: berufliche Bildung für Gesundheitswesen und Medizintechnik – chirurgische Instrumente, MFA und Sterilgutversorgung.",
     },
     code: "RS",
     region: "Serbien",
@@ -309,7 +309,7 @@ export const dePages = {
     meta: {
       title: "Klinik- und Prozessprojekte | Deutschland",
       description:
-        "SBP Management unterstützt Kliniken in Deutschland dabei, Strukturen zu analysieren, Schnittstellen zu verbessern und nachhaltige Lösungen für Organisation, Personal und operative Abläufe zu entwickeln.",
+        "SBP Management unterstützt Kliniken in Deutschland: Strukturen analysieren, Schnittstellen verbessern, nachhaltige Lösungen für Organisation und Personal.",
     },
     code: "DE",
     region: "Deutschland",
@@ -399,7 +399,7 @@ export const dePages = {
     meta: {
       title: "Personallösungen",
       description:
-        "Internationale Fachkräfte und Personallösungen: nachhaltige Personalentwicklung für Kliniken – vom ersten Kontakt über Anerkennung und Visum bis zur Integration in den klinischen Alltag.",
+        "Internationale Fachkräfte für Kliniken: nachhaltige Personalentwicklung vom ersten Kontakt über Anerkennung und Visum bis zur Integration im Alltag.",
     },
     eyebrow: "Leistungsfeld · Deutschland",
     title: "Internationale Fachkräfte & Personallösungen",
@@ -636,7 +636,7 @@ export const dePages = {
       meta: {
         title: "Jobs in Deutschland",
         description:
-          "Karriere in Deutschland: aktuelle Stellenangebote in deutschen Kliniken und persönliche Begleitung von Bewerbung, Anerkennung und Visum bis zum erfolgreichen Start.",
+          "Karriere in Deutschland: aktuelle Stellen in deutschen Kliniken und persönliche Begleitung von der Bewerbung über Anerkennung und Visum bis zum Start.",
       },
       openings: {
         eyebrow: "Aktuelle Stellen",

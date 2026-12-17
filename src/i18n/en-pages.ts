@@ -8,7 +8,7 @@ export const enPages = {
     meta: {
       title: "About Us",
       description:
-        "SBP Management is a Berlin-based company for the development, management, and implementation of healthcare projects, working with hospitals, institutions, and international partners since 2011.",
+        "SBP Management, based in Berlin, develops and delivers healthcare projects – working with hospitals, institutions and international partners since 2011.",
     },
     eyebrow: "About Us",
     title: "International projects for a stronger healthcare system",
@@ -67,7 +67,7 @@ export const enPages = {
     meta: {
       title: "Service Areas",
       description:
-        "Healthcare project management, hospital and process optimization, sterile supply, medical technology and surgical instruments, education and training, and Workforce Solutions.",
+        "Healthcare project management, process optimization, sterile supply, medical technology, education and training, and Workforce Solutions.",
     },
     eyebrow: "Service Areas",
     title: "Competencies for healthcare, education, and\u00A0technology",
@@ -185,7 +185,7 @@ export const enPages = {
     meta: {
       title: "MASOK Akademija | Serbia",
       description:
-        "MASOK Akademija in Leskovac: vocational education meets healthcare and medical technology. Qualification for surgical instruments, medical assistants, and sterile supply.",
+        "MASOK Akademija in Leskovac: vocational education for healthcare and medical technology – surgical instruments, medical assistants and sterile supply.",
     },
     code: "RS",
     region: "Serbia",
@@ -309,7 +309,7 @@ export const enPages = {
     meta: {
       title: "Hospital and Process Projects | Germany",
       description:
-        "SBP Management supports hospitals in Germany in analyzing structures, improving interfaces, and developing sustainable solutions for organization, personnel, and operational workflows.",
+        "SBP Management supports hospitals in Germany: analysing structures, improving interfaces and building lasting solutions for organization and staff.",
     },
     code: "DE",
     region: "Germany",
@@ -399,7 +399,7 @@ export const enPages = {
     meta: {
       title: "Workforce Solutions",
       description:
-        "International professionals and Workforce Solutions: sustainable workforce development for hospitals, from first contact through recognition and visa to integration into everyday clinical work.",
+        "International professionals for hospitals: sustainable workforce development from first contact through recognition and visa to integration at work.",
     },
     eyebrow: "Service area · Germany",
     title: "International Professionals & Workforce Solutions",

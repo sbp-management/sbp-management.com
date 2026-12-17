@@ -95,15 +95,24 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/de/jobs/germany/:slug", destination: "/jobs/deutschland/:slug", permanent: true },
-      // Listings that are no longer open: their addresses forward to the job overview.
+      // The internal English addresses without a language folder would otherwise show the German
+      // page a second time (catch-all rewrite above): send them to the German address.
+      ...PAGE_KEYS.filter(
+        (key) => paths[key] && paths[key] !== dePaths[key] && !PAGE_KEYS.some((k) => dePaths[k] === paths[key]),
+      ).map((key) => ({ source: paths[key], destination: dePaths[key], permanent: true })),
+      // Listings that are no longer open: their addresses forward to the job overview (in one step,
+      // also from the old and the internal addresses).
       ...retiredJobs.flatMap((slug) => [
         { source: `/jobs/deutschland/${slug}`, destination: "/jobs/deutschland", permanent: true },
+        { source: `/jobs/germany/${slug}`, destination: "/jobs/deutschland", permanent: true },
+        { source: `/stellenausschreibungen/${slug}`, destination: "/jobs/deutschland", permanent: true },
         {
           source: `/:lang(en|ru|sr)/jobs/germany/${slug}`,
           destination: "/:lang/jobs/germany",
           permanent: true,
         },
       ]),
+      { source: "/jobs/germany/:slug", destination: "/jobs/deutschland/:slug", permanent: true },
       { source: "/de/:path*", destination: "/:path*", permanent: true },
       // Addresses of the old German site that changed (/ueber-uns, /kontakt, /datenschutz and
       // /impressum are the same as before).

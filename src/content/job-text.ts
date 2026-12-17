@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { jobTemplates } from "./job-templates";
-import type { Block, JobDetail } from "./types";
+import type { Block, JobDetail, JobSalary } from "./types";
 
 /**
  * Location detail shown everywhere a job's place appears — the listing text, the search-result
@@ -79,6 +79,17 @@ export const jobMetaDescription = (job: JobDetail, locale: Locale) =>
     city: jobCity(job, locale),
   });
 
+const NUMBER_LOCALE: Record<Locale, string> = { de: "de-DE", en: "en-GB", ru: "ru-RU", sr: "de-DE" };
+
+/** "Vergütung: ab 4.800 € brutto im Monat." – the pay line shown under the opening sentence. */
+export function jobSalaryLine(salary: JobSalary, locale: Locale) {
+  const s = jobTemplates[locale].salary;
+  const amount = salary.amount.toLocaleString(NUMBER_LOCALE[locale]);
+  const sum = (salary.from ? s.from : s.fixed).replace("{amount}", amount);
+  const per = salary.per === "MONTH" ? s.month : s.year;
+  return `${s.label}: ${sum} ${per}${salary.profitShare ? ` ${s.profitShare}` : ""}.`;
+}
+
 /** The full listing text in one language. */
 export function jobArticle(job: JobDetail, locale: Locale): Block[] {
   if (job.custom) {
@@ -112,6 +123,7 @@ export function jobArticle(job: JobDetail, locale: Locale): Block[] {
   });
   return [
     { type: "p", text: seg(intro) },
+    ...(job.salary ? [{ type: "p", text: seg(jobSalaryLine(job.salary, locale)) } as Block] : []),
     { type: "quote", text: seg(t.direct[venue]) },
     { type: "h5", text: seg(t.tasksTitle) },
     { type: "ul", items: jobTasks(job, locale).map(seg) },

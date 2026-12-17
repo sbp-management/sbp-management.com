@@ -664,6 +664,11 @@
 :root.motion-off .map-traveler {
   display: none;
 }
+/* Scroll-linked movement (photo parallax) has no pause, so it is switched off. */
+:root.motion-off .parallax img {
+  animation: none !important;
+  translate: none;
+}
 
 /*
  * "Hoher Kontrast" (ContrastToggle, saved per visitor; on by itself when the device asks for more

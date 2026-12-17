@@ -38,7 +38,7 @@ export const deCareers = {
     meta: {
       title: "Pflegefachkraft in Deutschland: Anerkennung, Visum, Jobs",
       description:
-        "Als Pflegefachkraft in Deutschland arbeiten: Anerkennung Ihrer Pflegeausbildung, Deutsch auf B2, Visum und offene Stellen in Kliniken – persönlich begleitet von SBP Management.",
+        "Als Pflegefachkraft in Deutschland arbeiten: Anerkennung, Deutsch auf B2, Visum und offene Stellen in Kliniken – persönlich begleitet von SBP Management.",
     },
     card: {
       title: "Pflegefachkräfte",
@@ -120,7 +120,7 @@ export const deCareers = {
     meta: {
       title: "Arzt in Deutschland: Approbation, Fachsprachprüfung, Jobs",
       description:
-        "Als Ärztin oder Arzt in Deutschland arbeiten: Approbation, Fachsprachprüfung auf C1, Kenntnisprüfung, Visum und Stellen als Assistenz- oder Facharzt – begleitet von SBP Management.",
+        "Als Ärztin oder Arzt in Deutschland arbeiten: Approbation, Fachsprachprüfung C1, Kenntnisprüfung, Visum und offene Stellen – begleitet von SBP Management.",
     },
     card: {
       title: "Ärztinnen und Ärzte",
@@ -202,7 +202,7 @@ export const deCareers = {
     meta: {
       title: "Hebamme in Deutschland: Anerkennung, Sprache, Jobs",
       description:
-        "Als Hebamme in Deutschland arbeiten: Anerkennung Ihrer Ausbildung, Deutsch auf B2, Anpassungslehrgang oder Kenntnisprüfung und Stellen im Kreißsaal – begleitet von SBP Management.",
+        "Als Hebamme in Deutschland arbeiten: Anerkennung, Deutsch auf B2, Anpassungslehrgang oder Kenntnisprüfung und Stellen im Kreißsaal – mit SBP Management.",
     },
     card: {
       title: "Hebammen",
@@ -278,7 +278,7 @@ export const deCareers = {
     meta: {
       title: "OTA, ATA, MTR, MTL: Arbeiten in Deutschland",
       description:
-        "Als OTA, ATA, MTR oder MTL in Deutschland arbeiten: Anerkennung Ihrer Ausbildung, Deutsch auf B2, Visum und Stellen in OP, Anästhesie, Radiologie und Labor – begleitet von SBP Management.",
+        "Als OTA, ATA, MTR oder MTL in Deutschland arbeiten: Anerkennung, Deutsch auf B2, Visum und Stellen in OP, Anästhesie, Radiologie und Labor.",
     },
     card: {
       title: "OP, Anästhesie, Radiologie, Labor",
@@ -355,7 +355,7 @@ export const deCareers = {
     meta: {
       title: "Jobs in der Sterilgutversorgung (AEMP) in Deutschland",
       description:
-        "Arbeiten in der Sterilgutversorgung (AEMP/ZSVA) und rund um chirurgische Instrumente in Deutschland: Qualifikation, Fachkunde, Visum und Stellen – begleitet von SBP Management.",
+        "Arbeiten in der Sterilgutversorgung (AEMP/ZSVA) in Deutschland: Qualifikation, Fachkunde, Visum und offene Stellen – begleitet von SBP Management.",
     },
     card: {
       title: "Sterilgutversorgung und Instrumente",

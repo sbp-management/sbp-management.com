@@ -93,6 +93,17 @@ export type TemplateJob = JobBase & {
   area: JobText;
   /** Profile requirement (Oberarzt, Facharzt) or training goal (Assistenzarzt); may be empty. */
   req: JobText;
+  /** Gross pay as stated in the listing's Meta ad (left out when the listing has no ad of its own). */
+  salary?: JobSalary;
+};
+
+/** Gross pay in euros: "ab" amount (from: true) or a fixed amount, per month or per year. */
+export type JobSalary = {
+  amount: number;
+  from: boolean;
+  per: "MONTH" | "YEAR";
+  /** "plus profit share" (the MVZ listings). */
+  profitShare?: boolean;
 };
 
 /** One open position outside medicine (e.g. a project of SBP itself) with its own full text per language. */
