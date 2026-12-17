@@ -13,22 +13,21 @@ const PHOTOS: (string | null)[] = [
   "/images/team/sabina-banda-2026-10-27.jpg",
   "/images/team/nikola-banda-2026-10-27.jpg",
   "/images/team/ana-zakarashvili-2026-11-19.jpg",
-  "/images/team/josephine-heinrich-2026-10-27.jpg",
   "/images/team/milica-golubovic-2026-10-27.jpg",
   "/images/team/esra-simsek-2026-10-30.jpg",
   "/images/team/adriel-mangiring-2026-10-27.jpg",
   "/images/team/stephen-ntah-2026-10-27.jpg",
 ];
 
-/** People per row: CEO and Junior Consultant; Team Management/HR ×2 and International Project Manager; Real Estate, Accounting and IT. */
-const ROWS = [2, 3, 3];
+/** People per row: CEO and Junior Consultant; Team Management/HR and International Project Manager; Real Estate, Accounting and IT. */
+const ROWS = [2, 2, 3];
 
 /**
  * "Meet the Team": round portraits in three rows. On each available photo a short blue line runs
  * once around the circle every 5 seconds (.team-orbit in site.css); missing photos show a placeholder.
  */
 export function TeamSection({ team }: { team: Dictionary["about"]["team"] }) {
-  // Index of the first member in each row (0, 2, 5).
+  // Index of the first member in each row (0, 2, 4).
   const starts = ROWS.map((_, r) =>
     ROWS.slice(0, r).reduce((a, b) => a + b, 0),
   );

@@ -36,12 +36,11 @@ export const enPages = {
       photoAlt: "Portrait of",
       /** Shown in the circle while a team member's photo is still missing. */
       photoSoon: "Photo coming soon",
-      /** In order: row 1 CEO, Junior Consultant; row 2 Team Management/HR ×2, International Project Manager; row 3 Real Estate, Accounting, IT. Empty name = not known yet. */
+      /** In order: row 1 CEO, Junior Consultant; row 2 Team Management/HR, International Project Manager; row 3 Real Estate, Accounting, IT. Empty name = not known yet. */
       members: [
         { name: "Sabina Banda", role: "CEO" },
         { name: "Nikola Banda", role: "Junior Consultant" },
         { name: "Ana Zakarashvili", role: "Team Management / HR" },
-        { name: "Josephine Heinrich", role: "Team Management / HR" },
         { name: "Milica Golubović", role: "International Project Manager" },
         { name: "Esra Simsek", role: "Real Estate" },
         { name: "Adriel Mangiring", role: "Accounting" },
