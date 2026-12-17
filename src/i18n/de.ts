@@ -4,6 +4,7 @@
  * `link` values are page keys from config.ts, not URLs.
  */
 import { deCareers } from "./de-careers";
+import { deSbpCareers } from "./de-sbp-careers";
 import { deLegal } from "./de-legal";
 import { dePages } from "./de-pages";
 import { deServices } from "./de-services";
@@ -326,6 +327,7 @@ export const de = {
           { label: "Leistungsfelder", link: "services" },
           { label: "Personallösungen", link: "workforce" },
           { label: "Für Kliniken & Institutionen", link: "hospitals" },
+          { label: "Karriere bei SBP", link: "sbpCareers" },
           { label: "Kontakt", link: "contact" },
         ],
       },
@@ -350,4 +352,5 @@ export const de = {
   ...deServices,
   ...deLegal,
   ...deCareers,
+  ...deSbpCareers,
 } as const;

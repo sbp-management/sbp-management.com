@@ -4,6 +4,7 @@
  */
 import type { Dictionary } from "./dictionaries";
 import { ruCareers } from "./ru-careers";
+import { ruSbpCareers } from "./ru-sbp-careers";
 import { ruLegal } from "./ru-legal";
 import { ruPages } from "./ru-pages";
 import { ruServices } from "./ru-services";
@@ -323,6 +324,7 @@ export const ru: Dictionary = {
           { label: "Направления услуг", link: "services" },
           { label: "Кадровые решения", link: "workforce" },
           { label: "Для клиник & учреждений", link: "hospitals" },
+          { label: "Карьера в SBP", link: "sbpCareers" },
           { label: "Контакты", link: "contact" },
         ],
       },
@@ -347,4 +349,5 @@ export const ru: Dictionary = {
   ...ruServices,
   ...ruLegal,
   ...ruCareers,
+  ...ruSbpCareers,
 };

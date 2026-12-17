@@ -5,6 +5,7 @@
  */
 import type { Dictionary } from "./dictionaries";
 import { srCareers } from "./sr-careers";
+import { srSbpCareers } from "./sr-sbp-careers";
 import { srLegal } from "./sr-legal";
 import { srPages } from "./sr-pages";
 import { srServices } from "./sr-services";
@@ -327,6 +328,7 @@ export const sr: Dictionary = {
           { label: "Oblasti usluga", link: "services" },
           { label: "Kadrovska rešenja", link: "workforce" },
           { label: "Za klinike i institucije", link: "hospitals" },
+          { label: "Karijera u SBP-u", link: "sbpCareers" },
           { label: "Kontakt", link: "contact" },
         ],
       },
@@ -351,4 +353,5 @@ export const sr: Dictionary = {
   ...srServices,
   ...srLegal,
   ...srCareers,
+  ...srSbpCareers,
 };
