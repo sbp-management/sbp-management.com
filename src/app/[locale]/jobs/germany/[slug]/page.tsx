@@ -143,6 +143,18 @@ function jobPosting(job: JobDetail, locale: Locale, url: string) {
     industry: job.custom ? job.industry : "Healthcare",
     // Listings from the template are full-time (owner, 2026-12-17); own-text listings carry their own type.
     employmentType: job.custom ? job.employmentType : ["FULL_TIME"],
+    ...(!job.custom &&
+      job.salary && {
+        baseSalary: {
+          "@type": "MonetaryAmount",
+          currency: "EUR",
+          value: {
+            "@type": "QuantitativeValue",
+            unitText: job.salary.per,
+            ...(job.salary.from ? { minValue: job.salary.amount } : { value: job.salary.amount }),
+          },
+        },
+      }),
     occupationalCategory: occupationalCategory(job),
     responsibilities: jobTasks(job, locale).join("; "),
     qualifications: jobProfile(job, locale).join("; "),

@@ -136,6 +136,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 140000, from: true, per: "YEAR" }, // as in ad S11
   },
   {
     slug: "oberarzt-m-w-d-kindernotaufnahme-in-balingen",
@@ -168,6 +169,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 150000, from: true, per: "YEAR" }, // as in ad S10
   },
   {
     slug: "facharzt-m-w-d-fuer-kinder-und-jugendmedizin-in-balingen",
@@ -200,6 +202,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 120000, from: false, per: "YEAR" }, // as in ad S12
   },
   {
     slug: "oberarzt-m-w-d-zentrale-notaufnahme-in-balingen",
@@ -296,6 +299,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 140000, from: true, per: "YEAR" }, // as in ad S09
   },
   {
     slug: "facharzt-m-w-d-fuer-pneumologie-in-albstadt",
@@ -424,6 +428,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 170000, from: false, per: "YEAR" }, // as in ad S13
   },
   {
     slug: "facharzt-m-w-d-fuer-anaesthesiologie-und-intensivmedizin-in-balingen",
@@ -681,6 +686,7 @@ export const jobDetails: JobDetail[] = [
       region: "Berlin",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 150000, from: false, per: "YEAR", profitShare: true }, // as in ad S16 Gastroenterologie
   },
   {
     slug: "facharzt-m-w-d-fuer-diabetologie-in-berlin",
@@ -714,6 +720,7 @@ export const jobDetails: JobDetail[] = [
       region: "Berlin",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 120000, from: false, per: "YEAR", profitShare: true }, // as in ad S16 Diabetologie
   },
 
   {
@@ -747,6 +754,7 @@ export const jobDetails: JobDetail[] = [
       region: "Hesse",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 130000, from: false, per: "YEAR" }, // as in ad S15
   },
   {
     slug: "oberarzt-m-w-d-fuer-innere-medizin-und-geriatrie-in-heppenheim",
@@ -779,6 +787,7 @@ export const jobDetails: JobDetail[] = [
       region: "Hesse",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 170000, from: false, per: "YEAR" }, // as in ad S14
   },
 
   {
@@ -813,6 +822,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 4500, from: true, per: "MONTH" }, // as in ad S04
   },
   {
     slug: "pflegefachkraft-m-w-d-altersmedizin-geriatrie-in-albstadt",
@@ -846,6 +856,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 4500, from: true, per: "MONTH" }, // as in ad S02
   },
   {
     slug: "pflegefachkraft-m-w-d-pneumologie-in-albstadt",
@@ -879,6 +890,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 4500, from: true, per: "MONTH" }, // as in ad S03
   },
   {
     slug: "pflegefachkraft-m-w-d-zentrale-notaufnahme-in-balingen",
@@ -912,6 +924,7 @@ export const jobDetails: JobDetail[] = [
       region: "Baden-Württemberg",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 4800, from: true, per: "MONTH" }, // as in ad S01
   },
   {
     slug: "fachpflegekraft-m-w-d-intensivpflege-in-frankfurt-am-main",
@@ -945,6 +958,7 @@ export const jobDetails: JobDetail[] = [
       region: "Hesse",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 4800, from: true, per: "MONTH" }, // as in ad S06
   },
   {
     slug: "kinderkrankenpfleger-m-w-d-in-frankfurt-am-main",
@@ -978,6 +992,7 @@ export const jobDetails: JobDetail[] = [
       region: "Hesse",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 4500, from: true, per: "MONTH" }, // as in ad S07
   },
   {
     slug: "hebamme-m-w-d-geburtshilfe-kreisssaal-in-korbach",
@@ -1011,6 +1026,7 @@ export const jobDetails: JobDetail[] = [
       region: "Hesse",
     },
     validThrough: "2027-02-28",
+    salary: { amount: 5100, from: true, per: "MONTH" }, // as in ad S08
   },
   {
     slug: "assistenzarzt-m-w-d-paediatrie-in-balingen",
