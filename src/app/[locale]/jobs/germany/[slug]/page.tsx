@@ -141,7 +141,8 @@ function jobPosting(job: JobDetail, locale: Locale, url: string) {
       },
     },
     industry: job.custom ? job.industry : "Healthcare",
-    ...(job.custom && { employmentType: job.employmentType }),
+    // Listings from the template are full-time (owner, 2026-12-17); own-text listings carry their own type.
+    employmentType: job.custom ? job.employmentType : ["FULL_TIME"],
     occupationalCategory: occupationalCategory(job),
     responsibilities: jobTasks(job, locale).join("; "),
     qualifications: jobProfile(job, locale).join("; "),

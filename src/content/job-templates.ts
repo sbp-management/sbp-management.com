@@ -40,8 +40,8 @@ export type JobTemplates = {
 export const jobTemplates: Record<Locale, JobTemplates> = {
   de: {
     intro: {
-      hospital: "Für eine Klinik in {city}{region} suchen wir {role} {area}.",
-      practice: "Für eine ambulante Praxis in {city}{region} suchen wir {role} {area}.",
+      hospital: "Für eine Klinik in {city}{region} suchen wir {role} {area} in Vollzeit.",
+      practice: "Für eine ambulante Praxis in {city}{region} suchen wir {role} {area} in Vollzeit.",
     },
     role: {
       OA: "eine Oberärztin oder einen Oberarzt (m/w/d)",
@@ -150,8 +150,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
   },
   en: {
     intro: {
-      hospital: "For a hospital in {city}{region}, we are looking for {role} {area}.",
-      practice: "For an outpatient practice in {city}{region}, we are looking for {role} {area}.",
+      hospital: "For a hospital in {city}{region}, we are looking for {role} {area} (full-time).",
+      practice: "For an outpatient practice in {city}{region}, we are looking for {role} {area} (full-time).",
     },
     role: {
       OA: "a senior physician (m/f/d)",
@@ -259,8 +259,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
   },
   ru: {
     intro: {
-      hospital: "Для клиники в городе {city}{region} мы ищем {role} для работы {area}.",
-      practice: "Для амбулаторной практики в городе {city}{region} мы ищем {role} для работы {area}.",
+      hospital: "Для клиники в городе {city}{region} мы ищем {role} для работы {area} (полная занятость).",
+      practice: "Для амбулаторной практики в городе {city}{region} мы ищем {role} для работы {area} (полная занятость).",
     },
     role: {
       OA: "старшего врача (Oberarzt, м/ж/д)",
@@ -369,8 +369,8 @@ export const jobTemplates: Record<Locale, JobTemplates> = {
   },
   sr: {
     intro: {
-      hospital: "Za kliniku u gradu {city}{region} tražimo {role} {area}.",
-      practice: "Za ambulantnu praksu u gradu {city}{region} tražimo {role} {area}.",
+      hospital: "Za kliniku u gradu {city}{region} tražimo {role} {area} (puno radno vreme).",
+      practice: "Za ambulantnu praksu u gradu {city}{region} tražimo {role} {area} (puno radno vreme).",
     },
     role: {
       OA: "starijeg lekara (Oberarzt, m/ž/d)",
