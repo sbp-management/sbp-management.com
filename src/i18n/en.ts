@@ -4,6 +4,7 @@
  * `link` values are page keys from config.ts, not URLs.
  */
 import { enCareers } from "./en-careers";
+import { enSbpCareers } from "./en-sbp-careers";
 import { enLegal } from "./en-legal";
 import { enPages } from "./en-pages";
 import { enServices } from "./en-services";
@@ -327,6 +328,7 @@ export const en: Dictionary = {
           { label: "Service Areas", link: "services" },
           { label: "Workforce Solutions", link: "workforce" },
           { label: "For Hospitals & Institutions", link: "hospitals" },
+          { label: "Careers at SBP", link: "sbpCareers" },
           { label: "Contact", link: "contact" },
         ],
       },
@@ -351,4 +353,5 @@ export const en: Dictionary = {
   ...enServices,
   ...enLegal,
   ...enCareers,
+  ...enSbpCareers,
 };

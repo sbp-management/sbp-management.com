@@ -52,6 +52,8 @@ export const paths = {
   careerMidwives: "/jobs/germany/midwives",
   careerMedtech: "/jobs/germany/medical-technical-staff",
   careerSterile: "/jobs/germany/sterile-processing",
+  /** Open positions in SBP's own team (not the hospital listings). */
+  sbpCareers: "/careers",
   contact: "/contact",
   privacy: "/privacy",
   imprint: "/imprint",
@@ -88,6 +90,7 @@ export const dePaths: Record<PageKey, string> = {
   careerMidwives: "/jobs/deutschland/hebammen",
   careerMedtech: "/jobs/deutschland/medizinisch-technische-berufe",
   careerSterile: "/jobs/deutschland/sterilgutversorgung",
+  sbpCareers: "/karriere",
   contact: "/kontakt",
   privacy: "/datenschutz",
   imprint: "/impressum",
