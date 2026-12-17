@@ -77,6 +77,7 @@ export const de = {
       },
       { label: "Für Kliniken & Institutionen", link: "hospitals" },
       { label: "Jobs", link: "jobs" },
+      { label: "Karriere bei SBP", link: "sbpCareers" },
     ],
     contact: "Kontakt",
   },
