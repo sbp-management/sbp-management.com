@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/v2/json-ld";
-import {
-  Band,
-  PageHero,
-  SplitText,
-  SquareList,
-} from "@/components/v2/page-parts";
+import { Band, SplitText, SquareList } from "@/components/v2/page-parts";
+import { PhotoSlideshow } from "@/components/v2/photo-slideshow";
 import { Reveal } from "@/components/v2/reveal";
-import { ButtonLink, Eyebrow, Heading } from "@/components/v2/ui";
+import { ButtonLink, Container, Eyebrow, Heading } from "@/components/v2/ui";
 import { company } from "@/content/site";
 import { href, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
@@ -22,6 +18,8 @@ const APPLY_SUBJECT = "Bewerbung Backoffice Berlin";
 const APPLY_HREF = `mailto:${APPLY_EMAIL}?subject=${encodeURIComponent(APPLY_SUBJECT)}`;
 /** Date the position was published (Google for Jobs). */
 const POSTED = "2026-12-17";
+/** Hero pictures: AI-generated in Gemini on 2026-12-17 in the style of the recruiting ads. */
+const PHOTOS = ["/images/jobs/backoffice-berlin-1.jpg", "/images/jobs/backoffice-berlin-2.jpg"];
 
 export async function generateMetadata(): Promise<Metadata> {
   const { sbpCareers } = await getDictionary();
@@ -80,28 +78,54 @@ function jobPosting(t: Dictionary["sbpCareers"], locale: Locale) {
 /** Karriere bei SBP: open positions in SBP Management's own team (first: back office, Berlin-Tegel). */
 export default async function SbpCareersPage() {
   const locale = await getLocale();
-  const { sbpCareers: t } = await getDictionary();
+  const {
+    sbpCareers: t,
+    jobListing: { aiImage },
+  } = await getDictionary();
 
   return (
     <>
       <JsonLd data={jobPosting(t, locale)} />
-      <PageHero eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
-        <dl className="mt-12 flex flex-wrap gap-x-14 gap-y-6 border-t border-ink/15 pt-8">
-          {t.facts.map((f) => (
-            <div key={f.label}>
-              <dt className="text-[0.75rem] font-bold tracking-[0.1em] text-muted uppercase">
-                {f.label}
-              </dt>
-              <dd className="mt-1.5 font-display text-[1.375rem] leading-snug text-ink">
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <ButtonLink href="#apply" className="mt-10">
-          {t.apply}
-        </ButtonLink>
-      </PageHero>
+      <section className="relative isolate overflow-hidden bg-ink pt-14 pb-14 text-white/80 lg:pt-20 lg:pb-20">
+        {/* Same hero as the job listings: the two pictures cross-fade slowly behind the text, dimmed evenly. */}
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <PhotoSlideshow
+            slides={PHOTOS.map((src) => ({ src, alt: "" }))}
+            sizes="100vw"
+            className="object-cover object-[center_30%]"
+            priority
+            fade
+            hold={9000}
+          />
+          <div className="hc-scrim-job absolute inset-0 z-[2] bg-ink/70" />
+        </div>
+        <Container>
+          <Eyebrow tone="white">{t.eyebrow}</Eyebrow>
+          <h1 className="max-w-[48rem] font-display text-[clamp(2rem,1.3rem+2.4vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em] text-white">
+            {t.title}
+          </h1>
+          <p className="mt-6 max-w-[44rem] text-[1.125rem] leading-relaxed text-white/90">
+            {t.lead}
+          </p>
+          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-[0.9375rem]">
+            {t.facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[0.75rem] font-bold tracking-[0.1em] text-white/85 uppercase">
+                  {f.label}
+                </dt>
+                <dd className="mt-1 text-white">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ButtonLink href="#apply" variant="light" className="mt-10">
+            {t.apply}
+          </ButtonLink>
+        </Container>
+        {/* Campaign rule: AI-generated people are always labelled. */}
+        <p className="absolute right-4 bottom-3 bg-ink/85 px-2 py-0.5 text-[0.6875rem] text-white sm:right-6">
+          {aiImage}
+        </p>
+      </section>
 
       <Band>
         <SplitText eyebrow={t.about.eyebrow} title={t.about.title} body={t.about.body} />
